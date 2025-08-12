@@ -1,0 +1,1977 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2. Mini proyecto #2 &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'miniproject2';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="1. Mini Proyecto-1:" href="miniproject1.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/Leyniker EB.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <script>document.write(`<img src="_static/Leyniker EB.png" class="logo__image only-dark" alt="My sample book - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome to your Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="miniproject1.html">1. Mini Proyecto-1:</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Mini proyecto #2</a></li>
+
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fminiproject2.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/miniproject2.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>2. Mini proyecto #2</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">2. Mini proyecto #2</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proyecto-integrador-de-aprendizaje-automatico-ridge-lasso-logistico-knn">2.1. Proyecto Integrador de Aprendizaje Automático Ridge - Lasso - Logistico - KNN</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-exploratorio-de-datos">2.2. Análisis exploratorio de datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias-y-dataset">2.2.1. Librerias y Dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#carga-y-exploracion-del-dataset">2.2.2. Carga y Exploración del Dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diagrama-de-caja-y-bigotes">2.2.3. Diagrama de Caja y Bigotes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tratamiento-de-valores-atipicos">2.2.4. Tratamiento de Valores Atípicos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#histograma-y-diagrama-de-densidad">2.2.5. Histograma y diagrama de Densidad</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boxplot">2.2.6. Boxplot</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos">2.3 Modelos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-de-regresion-logistico">2.3.1.  Modelo de Regresión Logístico</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#curva-roc-auc-regresion-logistico">2.3.2. Curva ROC - AUC Regresión Logístico</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-ridge-regresion">2.3.3. Modelo Ridge - Regresión</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-lasso-regresion">2.3.4. Modelo Lasso - Regresión</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grafico-reales-vs-predichos-ridge-lasso-regresion">2.3.5. Gráfico Reales VS Predichos Ridge - Lasso Regresión</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-knn-regresion">2.3.6. Modelo KNN - REGRESIÓN</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graficos-reales-vs-predicho-knn-regresion">2.3.7. Gráficos Reales VS Predicho KNN- Regresión</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#knn-clasificacion">2.3.8. KNN CLASIFICACIÓN</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grafico-roc-auc-para-knn-clasificacion">2.3.9. Gráfico ROC-AUC para KNN Clasificación</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">2.4. Conclusión</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="mini-proyecto-2">
+<h1>2. Mini proyecto #2<a class="headerlink" href="#mini-proyecto-2" title="Link to this heading">#</a></h1>
+<section id="proyecto-integrador-de-aprendizaje-automatico-ridge-lasso-logistico-knn">
+<h2>2.1. Proyecto Integrador de Aprendizaje Automático Ridge - Lasso - Logistico - KNN<a class="headerlink" href="#proyecto-integrador-de-aprendizaje-automatico-ridge-lasso-logistico-knn" title="Link to this heading">#</a></h2>
+<p>El presente ejercicio corresponde a un análisis del mercado de vehículos usados a partir del dataset [<code class="docutils literal notranslate"><span class="pre">Craigslist</span> <span class="pre">Cars</span> <span class="pre">&amp;</span> <span class="pre">Trucks</span> <span class="pre">Data</span></code>] (<a class="reference external" href="https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data/data">https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data/data</a>) publicado en <em>Kaggle</em> y tiene como objetivo construir modelos mediante los algoritmos: K-Nearest Neighbors (KNN), Logístico, Lasso y Ridge, con el objeto de identificar si un vehículo está en alta demanda según la mediana de precios (clasificación) y  predecir el precio del vehículo a partir de variables como año, kilometraje y antigüedad del vehículo (predicción).</p>
+<p>Mediante un proceso de limpieza, preprocesamiento y ajuste de hiperparámetros, se evaluará el desempeño de cada modelo con métricas específicas para determinar cuál ofrece el mejor equilibrio entre precisión y capacidad de generalización.</p>
+</section>
+<section id="analisis-exploratorio-de-datos">
+<h2>2.2. Análisis exploratorio de datos<a class="headerlink" href="#analisis-exploratorio-de-datos" title="Link to this heading">#</a></h2>
+<section id="librerias-y-dataset">
+<h3>2.2.1. Librerias y Dataset<a class="headerlink" href="#librerias-y-dataset" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>  
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn</span><span class="w"> </span><span class="kn">import</span> <span class="n">neighbors</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ucimlrepo</span><span class="w"> </span><span class="kn">import</span> <span class="n">fetch_ucirepo</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSearchCV</span><span class="p">,</span> <span class="n">cross_val_score</span><span class="p">,</span> <span class="n">StratifiedKFold</span><span class="p">,</span> <span class="n">KFold</span><span class="p">,</span> <span class="n">train_test_split</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">classification_report</span><span class="p">,</span> <span class="n">confusion_matrix</span><span class="p">,</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">roc_auc_score</span><span class="p">,</span> <span class="n">roc_curve</span><span class="p">,</span> <span class="n">r2_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean_absolute_error</span><span class="p">,</span> <span class="n">mean_squared_error</span><span class="p">,</span> <span class="n">r2_score</span><span class="p">,</span> <span class="n">explained_variance_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNeighborsClassifier</span><span class="p">,</span> <span class="n">KNeighborsRegressor</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.compose</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColumnTransformer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">OneHotEncoder</span><span class="p">,</span> <span class="n">StandardScaler</span><span class="p">,</span> <span class="n">MinMaxScaler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span><span class="p">,</span> <span class="n">Ridge</span><span class="p">,</span> <span class="n">Lasso</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Crear tabla unificada con análisis de valores nulos</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">analisis_valores_nulos</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
+    <span class="c1"># Calcular estadísticas de valores nulos</span>
+    <span class="n">valores_nulos</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">porcentaje_nulos</span> <span class="o">=</span> <span class="p">(</span><span class="n">valores_nulos</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>
+    <span class="n">total_registros</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+    <span class="n">registros_validos</span> <span class="o">=</span> <span class="n">total_registros</span> <span class="o">-</span> <span class="n">valores_nulos</span>
+    
+     <span class="c1"># Obtener tipos de datos</span>
+    <span class="n">tipos_datos</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dtypes</span>
+    
+    <span class="c1"># Crear DataFrame con los resultados</span>
+    <span class="n">tabla_nulos</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+        <span class="s1">&#39;Columna&#39;</span><span class="p">:</span> <span class="n">valores_nulos</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+        <span class="s1">&#39;Tipo_Variable&#39;</span><span class="p">:</span> <span class="n">tipos_datos</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="s1">&#39;Valores_Nulos&#39;</span><span class="p">:</span> <span class="n">valores_nulos</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="s1">&#39;Registros_Validos&#39;</span><span class="p">:</span> <span class="n">registros_validos</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
+        <span class="s1">&#39;Porcentaje_Nulos&#39;</span><span class="p">:</span> <span class="n">porcentaje_nulos</span><span class="o">.</span><span class="n">values</span>
+    <span class="p">})</span>
+    
+    <span class="c1"># Ordenar por porcentaje de valores nulos de forma descendente</span>
+    <span class="n">tabla_nulos</span> <span class="o">=</span> <span class="n">tabla_nulos</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">&#39;Porcentaje_Nulos&#39;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    
+    <span class="c1"># Resetear índice</span>
+    <span class="n">tabla_nulos</span> <span class="o">=</span> <span class="n">tabla_nulos</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    
+    <span class="k">return</span> <span class="n">tabla_nulos</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="carga-y-exploracion-del-dataset">
+<h3>2.2.2. Carga y Exploración del Dataset<a class="headerlink" href="#carga-y-exploracion-del-dataset" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Carga del dataset y vista General de los datos</span>
+ 
+<span class="n">parquet_url</span> <span class="o">=</span> <span class="s1">&#39;https://raw.githubusercontent.com/tuliorozco/applied-statistics/3f8a3143ae31bf21bb6575e84a8d1e9d61317e82/data/vehicles.parquet&#39;</span>
+
+<span class="n">df</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">read_parquet</span><span class="p">(</span><span class="n">parquet_url</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">&quot;auto&quot;</span><span class="p">)</span>
+
+<span class="c1"># Eliminación de columnas no relevantes para el ejercicio.</span>
+ 
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;title_status&#39;</span><span class="p">,</span><span class="s1">&#39;region&#39;</span><span class="p">,</span><span class="s1">&#39;state&#39;</span><span class="p">,</span><span class="s1">&#39;posting_date&#39;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+ 
+<span class="c1"># Visualizacieon del encabezado del dataset</span>
+<span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>price</th>
+      <th>year</th>
+      <th>manufacturer</th>
+      <th>model</th>
+      <th>condition</th>
+      <th>cylinders</th>
+      <th>fuel</th>
+      <th>odometer</th>
+      <th>transmission</th>
+      <th>drive</th>
+      <th>type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>6000</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>None</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>11900</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>None</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>21000</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>None</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>1500</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>None</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>4900</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>None</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">tail</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>price</th>
+      <th>year</th>
+      <th>manufacturer</th>
+      <th>model</th>
+      <th>condition</th>
+      <th>cylinders</th>
+      <th>fuel</th>
+      <th>odometer</th>
+      <th>transmission</th>
+      <th>drive</th>
+      <th>type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>426875</th>
+      <td>23590</td>
+      <td>2019.0</td>
+      <td>nissan</td>
+      <td>maxima s sedan 4d</td>
+      <td>good</td>
+      <td>6 cylinders</td>
+      <td>gas</td>
+      <td>32226.0</td>
+      <td>other</td>
+      <td>fwd</td>
+      <td>sedan</td>
+    </tr>
+    <tr>
+      <th>426876</th>
+      <td>30590</td>
+      <td>2020.0</td>
+      <td>volvo</td>
+      <td>s60 t5 momentum sedan 4d</td>
+      <td>good</td>
+      <td>NaN</td>
+      <td>gas</td>
+      <td>12029.0</td>
+      <td>other</td>
+      <td>fwd</td>
+      <td>sedan</td>
+    </tr>
+    <tr>
+      <th>426877</th>
+      <td>34990</td>
+      <td>2020.0</td>
+      <td>cadillac</td>
+      <td>xt4 sport suv 4d</td>
+      <td>good</td>
+      <td>NaN</td>
+      <td>diesel</td>
+      <td>4174.0</td>
+      <td>other</td>
+      <td>NaN</td>
+      <td>hatchback</td>
+    </tr>
+    <tr>
+      <th>426878</th>
+      <td>28990</td>
+      <td>2018.0</td>
+      <td>lexus</td>
+      <td>es 350 sedan 4d</td>
+      <td>good</td>
+      <td>6 cylinders</td>
+      <td>gas</td>
+      <td>30112.0</td>
+      <td>other</td>
+      <td>fwd</td>
+      <td>sedan</td>
+    </tr>
+    <tr>
+      <th>426879</th>
+      <td>30590</td>
+      <td>2019.0</td>
+      <td>bmw</td>
+      <td>4 series 430i gran coupe</td>
+      <td>good</td>
+      <td>NaN</td>
+      <td>gas</td>
+      <td>22716.0</td>
+      <td>other</td>
+      <td>rwd</td>
+      <td>coupe</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>De la visualización del encabezado y el final del dataframe, se evidencia que hay observaciones que cuentan únicamente con dato en la columna <em>price</em>. A continuación, se presenta un resumen del conjunto de datos. Así mismo, en las tablas se revelan otros aspectos que deben ser normalizados como son: cifras decimales en los campos <em>year</em> y <em>odometer</em> y la eliminación del texto en la característica <em>cylinders</em>, dejando únicamente el valor numérico en el atributo</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Números y proporción de datos faltantes </span>
+
+<span class="c1"># Usar la función</span>
+<span class="n">tabla_resultados</span> <span class="o">=</span> <span class="n">analisis_valores_nulos</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+<span class="c1"># Mostrar la tabla</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;ANÁLISIS DE VALORES NULOS&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">90</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tabla_resultados</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">float_format</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%.2f</span><span class="s1">&#39;</span><span class="p">))</span>
+
+<span class="c1"># Opcional: Mostrar información adicional del dataframe</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Información general:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- Dimensiones del DataFrame: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- Total de registros: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- Total de columnas: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- Memoria utilizada: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">memory_usage</span><span class="p">(</span><span class="n">deep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1024</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> MB&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ANÁLISIS DE VALORES NULOS
+==========================================================================================
+     Columna Tipo_Variable  Valores_Nulos  Registros_Validos  Porcentaje_Nulos
+   cylinders      category         177678             249202             41.62
+   condition      category         174104             252776             40.79
+       drive      category         130567             296313             30.59
+        type      category          92858             334022             21.75
+manufacturer      category          17646             409234              4.13
+       model        object           5277             421603              1.24
+    odometer       float32           4400             422480              1.03
+        fuel      category           3013             423867              0.71
+transmission      category           2556             424324              0.60
+        year       float32           1205             425675              0.28
+       price         int64              0             426880              0.00
+
+Información general:
+- Dimensiones del DataFrame: (426880, 11)
+- Total de registros: 426880
+- Total de columnas: 11
+- Memoria utilizada: 37.21 MB
+</pre></div>
+</div>
+</div>
+</div>
+<p>El anterior resumen, revela que algunos campos tienen una alta proporción de valores nulos/vacíos como es el caso de la variable <em>cylinders</em> con un 41.62% de observaciones sin información. Por lo anterior, se procede con la eliminación de todos los registros que presentan valor vacío en cualquiera de los campos.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Eliminar Columnas, Valores na y Ajuste de variables</span>
+<span class="c1"># Extraer solo los números de la columna cylinders</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;cylinders&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;cylinders&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">extract</span><span class="p">(</span><span class="s1">&#39;(\d+)&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+ 
+<span class="c1"># Eliminar decimales (convertir a entero)</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;year&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;year&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;odometer&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;odometer&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+ 
+<span class="c1"># Crear nueva columna con la edad del vehículo</span>
+<span class="n">current_year</span> <span class="o">=</span> <span class="mi">2025</span>  <span class="c1"># Año actual según el contexto</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;vehicle_age&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">current_year</span> <span class="o">-</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;year&#39;</span><span class="p">]</span>
+
+<span class="n">df</span><span class="p">[</span><span class="s1">&#39;high_demand&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;price&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;price&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+ 
+<span class="c1"># Se descartan las observaciones con valor nulo</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+ 
+ 
+<span class="c1"># se muestra el encabezado del dataframe</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dataset shape: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Distribución de la Variable alta demanda: </span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;high_demand&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>    price  year manufacturer                        model  condition  \
+31  15000  2013         ford                    f-150 xlt  excellent   
+32  27990  2012          gmc  sierra 2500 hd extended cab       good   
+33  34590  2016    chevrolet        silverado 1500 double       good   
+34  35000  2019       toyota                       tacoma  excellent   
+35  29990  2016    chevrolet        colorado extended cab       good   
+
+   cylinders fuel  odometer transmission drive    type  vehicle_age  \
+31         6  gas    128000    automatic   rwd   truck           12   
+32         8  gas     68696        other   4wd  pickup           13   
+33         6  gas     29499        other   4wd  pickup            9   
+34         6  gas     43000    automatic   4wd   truck            6   
+35         6  gas     17302        other   4wd  pickup            9   
+
+    high_demand  
+31            1  
+32            1  
+33            1  
+34            1  
+35            1  
+Dataset shape: (130144, 13)
+Distribución de la Variable alta demanda: high_demand
+0    75578
+1    54566
+Name: count, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Se evalúa el final del dataframe.</span>
+<span class="n">df</span><span class="o">.</span><span class="n">tail</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>price</th>
+      <th>year</th>
+      <th>manufacturer</th>
+      <th>model</th>
+      <th>condition</th>
+      <th>cylinders</th>
+      <th>fuel</th>
+      <th>odometer</th>
+      <th>transmission</th>
+      <th>drive</th>
+      <th>type</th>
+      <th>vehicle_age</th>
+      <th>high_demand</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>426860</th>
+      <td>39990</td>
+      <td>2017</td>
+      <td>infiniti</td>
+      <td>qx80 sport utility 4d</td>
+      <td>good</td>
+      <td>8</td>
+      <td>gas</td>
+      <td>41664</td>
+      <td>automatic</td>
+      <td>4wd</td>
+      <td>other</td>
+      <td>8</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>426866</th>
+      <td>32990</td>
+      <td>2016</td>
+      <td>infiniti</td>
+      <td>qx80 sport utility 4d</td>
+      <td>good</td>
+      <td>8</td>
+      <td>gas</td>
+      <td>55612</td>
+      <td>automatic</td>
+      <td>rwd</td>
+      <td>other</td>
+      <td>9</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>426874</th>
+      <td>33590</td>
+      <td>2018</td>
+      <td>lexus</td>
+      <td>gs 350 sedan 4d</td>
+      <td>good</td>
+      <td>6</td>
+      <td>gas</td>
+      <td>30814</td>
+      <td>automatic</td>
+      <td>rwd</td>
+      <td>sedan</td>
+      <td>7</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>426875</th>
+      <td>23590</td>
+      <td>2019</td>
+      <td>nissan</td>
+      <td>maxima s sedan 4d</td>
+      <td>good</td>
+      <td>6</td>
+      <td>gas</td>
+      <td>32226</td>
+      <td>other</td>
+      <td>fwd</td>
+      <td>sedan</td>
+      <td>6</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <th>426878</th>
+      <td>28990</td>
+      <td>2018</td>
+      <td>lexus</td>
+      <td>es 350 sedan 4d</td>
+      <td>good</td>
+      <td>6</td>
+      <td>gas</td>
+      <td>30112</td>
+      <td>other</td>
+      <td>fwd</td>
+      <td>sedan</td>
+      <td>7</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="diagrama-de-caja-y-bigotes">
+<h3>2.2.3. Diagrama de Caja y Bigotes<a class="headerlink" href="#diagrama-de-caja-y-bigotes" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Configuración de estilo para los gráficos</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">&#39;default&#39;</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set_palette</span><span class="p">(</span><span class="s2">&quot;husl&quot;</span><span class="p">)</span>
+
+<span class="c1"># Crear figura con subplots en una fila (1x3) para los 3 diagramas de cajas</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+
+<span class="c1"># Diagrama de cajas para Price</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;price&#39;</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Diagrama de Cajas y Bigotes - Price&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Price ($)&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">ticklabel_format</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s1">&#39;plain&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>  <span class="c1"># Mostrar valores reales en el eje Y</span>
+
+<span class="c1"># Diagrama de cajas para Odometer</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;odometer&#39;</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Diagrama de Cajas y Bigotes - Odometer&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Odometer (miles)&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">ticklabel_format</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s1">&#39;plain&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>  <span class="c1"># Mostrar valores reales en el eje Y</span>
+
+<span class="c1"># Diagrama de cajas para Vehicle Age</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">&#39;vehicle_age&#39;</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Diagrama de Cajas y Bigotes - Vehicle Age&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Vehicle Age (years)&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">ticklabel_format</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s1">&#39;plain&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s1">&#39;y&#39;</span><span class="p">)</span>  <span class="c1"># Mostrar valores reales en el eje Y</span>
+
+<span class="c1"># Ajustar espaciado entre subplots</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+
+<span class="c1"># Mostrar gráficos</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/b9eafdab5a4159dfb1d3f8b81aa314ec7737fa933b384577358cba92ae215a53.png" src="_images/b9eafdab5a4159dfb1d3f8b81aa314ec7737fa933b384577358cba92ae215a53.png" />
+</div>
+</div>
+<p>En el gráfico se puede observar como se distribuyen tres variables importantes en un conjunto de datos de vehículos: el precio, el kilometraje (odómetro) y la edad del vehículo. En cada uno de los diagramas se puede ver que la mayoría de los datos están agrupados en valores relativamente bajos, lo que indica que la mayoría de los vehículos son económicos, tienen poco uso y no son muy antiguos.</p>
+<p>Sin embargo, también se observan muchos puntos fuera del rango normal, conocidos como valores atípicos (outliers). Estos representan vehículos que tienen precios muy altos, kilometrajes extremos o edades inusualmente elevadas. La presencia de estos valores puede influir en los análisis estadísticos o en los modelos de predicción, ya que pueden afectar los resultados si no se manejan adecuadamente.</p>
+</section>
+<section id="tratamiento-de-valores-atipicos">
+<h3>2.2.4. Tratamiento de Valores Atípicos<a class="headerlink" href="#tratamiento-de-valores-atipicos" title="Link to this heading">#</a></h3>
+<p>Para minimizar el ruido en los datos, el tratamiento a aplicar en las observaciones atípicas será la eliminación. Existen diversos mecanismos para filtrar los outliers y en este caso, se determinarán los límites inferior y superior para la exclusión de la siguiente manera:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}límite_{inferior} = Q1 - (1.5 * IQR) \\
+límite_{superior} = Q3 + (1.5 * IQR)
+\end{split}\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># === 1. Eliminar outliers con IQR ===</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_outliers_iqr</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">columns</span><span class="p">):</span>
+    <span class="n">df_clean</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">pd</span><span class="o">.</span><span class="n">api</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">is_numeric_dtype</span><span class="p">(</span><span class="n">df_clean</span><span class="p">[</span><span class="n">col</span><span class="p">]):</span>
+            <span class="n">Q1</span> <span class="o">=</span> <span class="n">df_clean</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+            <span class="n">Q3</span> <span class="o">=</span> <span class="n">df_clean</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span>
+            <span class="n">IQR</span> <span class="o">=</span> <span class="n">Q3</span> <span class="o">-</span> <span class="n">Q1</span>
+            <span class="n">lower_bound</span> <span class="o">=</span> <span class="n">Q1</span> <span class="o">-</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">IQR</span>
+            <span class="n">upper_bound</span> <span class="o">=</span> <span class="n">Q3</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">IQR</span>
+            <span class="n">df_clean</span> <span class="o">=</span> <span class="n">df_clean</span><span class="p">[(</span><span class="n">df_clean</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">lower_bound</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df_clean</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">upper_bound</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">df_clean</span>
+
+<span class="c1"># Variables numéricas de tu dataframe</span>
+<span class="n">numeric_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="s2">&quot;vehicle_age&quot;</span><span class="p">,</span> <span class="s2">&quot;odometer&quot;</span><span class="p">]</span>
+<span class="n">df_no_outliers</span> <span class="o">=</span> <span class="n">remove_outliers_iqr</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">numeric_cols</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📊 Filas antes: </span><span class="si">{</span><span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📊 Filas después de quitar outliers: </span><span class="si">{</span><span class="n">df_no_outliers</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Graficar boxplot sin outliers</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>  <span class="c1"># 1 fila, 3 columnas</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">numeric_cols</span><span class="p">):</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">df_no_outliers</span><span class="p">[</span><span class="n">col</span><span class="p">])</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Boxplot sin outliers: </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">axes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span><span class="n">col</span><span class="p">])</span>
+    
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>📊 Filas antes: 130144
+📊 Filas después de quitar outliers: 121002
+</pre></div>
+</div>
+<img alt="_images/6cc720e8975ddbae253e5f3c90f3589f09d411f46a5ffec759d643b6f74504e9.png" src="_images/6cc720e8975ddbae253e5f3c90f3589f09d411f46a5ffec759d643b6f74504e9.png" />
+</div>
+</div>
+<p>El de diagramas de cajas y bigotes (boxplots) para las variables precio, edad del vehículo y odómetro, esta vez sin valores atípicos, gracias al tratamiento mediante el método del rango intercuartílico (IQR). Al eliminar los outliers, se obtiene una representación mejor y ajustada de la distribución central de los datos.</p>
+<p>En el boxplot del precio, se observa que los valores están concentrados en un rango más estrecho, lo que facilita la identificación de la mediana y la dispersión típica del mercado el cual se concentra en precios bajos. El odómetro muestra una distribución más homogénea del kilometraje de los vehículos. Por su parte, la edad del vehículo se presenta con una variabilidad más controlada, permitiendo una mejor comparación entre unidades.</p>
+<p>Este tratamiento por medio del IQR mejora la calidad del análisis estadístico, ya que reduce el sesgo que podrían generar los valores extremos y permite una interpretación más representativa del comportamiento general de los datos.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dataframe resumen por el año del vehículo.</span>
+<span class="n">summary_stats_by_Year</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;year&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span>
+    <span class="s1">&#39;price&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;median&#39;</span><span class="p">,</span> <span class="s1">&#39;std&#39;</span><span class="p">,</span> <span class="s1">&#39;min&#39;</span><span class="p">,</span> <span class="s1">&#39;max&#39;</span><span class="p">,</span> <span class="s1">&#39;count&#39;</span><span class="p">],</span>
+    <span class="s1">&#39;vehicle_age&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;median&#39;</span><span class="p">,</span> <span class="s1">&#39;std&#39;</span><span class="p">,</span> <span class="s1">&#39;min&#39;</span><span class="p">,</span> <span class="s1">&#39;max&#39;</span><span class="p">],</span>
+    <span class="s1">&#39;odometer&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;median&#39;</span><span class="p">,</span> <span class="s1">&#39;std&#39;</span><span class="p">,</span> <span class="s1">&#39;min&#39;</span><span class="p">,</span> <span class="s1">&#39;max&#39;</span><span class="p">]</span>
+<span class="p">})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_no_outliers</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(121002, 13)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="histograma-y-diagrama-de-densidad">
+<h3>2.2.5. Histograma y diagrama de Densidad<a class="headerlink" href="#histograma-y-diagrama-de-densidad" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#====================================</span>
+<span class="c1"># Histograma</span>
+<span class="c1">#====================================</span>
+<span class="n">ig</span><span class="p">,</span> <span class="n">ax1</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">freq_data</span> <span class="o">=</span> <span class="n">summary_stats_by_Year</span><span class="p">[(</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="s1">&#39;count&#39;</span><span class="p">)]</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">freq_data</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">freq_data</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> 
+            <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#4A90E2&quot;</span> <span class="p">,</span> <span class="c1"># Azul medio</span>
+            <span class="n">ax</span><span class="o">=</span><span class="n">ax1</span><span class="p">)</span>
+
+<span class="c1"># Ajustar etiquetas cada 5 años</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">freq_data</span><span class="o">.</span><span class="n">index</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">(</span><span class="n">freq_data</span><span class="o">.</span><span class="n">index</span><span class="p">[::</span><span class="mi">1</span><span class="p">],</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>  <span class="c1"># Evita recortes</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">block</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/2222024b9aaea66454b3f0ec5aa2195c3953a804b71d3642cb84e7029ef20196.png" src="_images/2222024b9aaea66454b3f0ec5aa2195c3953a804b71d3642cb84e7029ef20196.png" />
+</div>
+</div>
+<p>El gráfico de la figura 3 muestra la distribución de las publicaciones de acuerdo al año del vehículo del dataset filtrado, sin atípicos. El gráfico revela un patrón temporal característico del mercado de vehículos usados, con un crecimiento sostenido desde el año 2000 hasta alcanzar su pico máximo en 2013 con aproximadamente 9,500 vehículos. Esta tendencia ascendente refleja el boom del sector automotriz durante la primera década del 2000, donde años como 2010-2015 concentran la mayor disponibilidad de vehículos en el mercado secundario. Los años previos a 2000 muestran frecuencias muy bajas, lo que es esperable dado que estos vehículos vintage representan una fracción mínima del mercado actual de usados.</p>
+<p>A partir de 2014 se observa una disminución gradual en las frecuencias, estabilizándose en rangos de 3,000-4,000 vehículos anuales, con una caída más pronunciada en los años 2020-2022. Esta tendencia descendente en años recientes tiene explicaciones lógicas: los vehículos muy nuevos (2020+) aún no han ingresado masivamente al mercado de usados debido a su corto ciclo de vida, además del impacto de factores externos como la pandemia COVID-19 y la escasez global de semiconductores que afectaron la producción automotriz. Este patrón confirma que el dataset representa adecuadamente la realidad del mercado, donde los vehículos de 8-15 años de antigüedad dominan las transacciones de vehículos usados.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#=====================</span>
+<span class="c1"># Diagrama de densidad</span>
+<span class="c1">#======================</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">kdeplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_no_outliers</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s1">&#39;price&#39;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s1">&#39;high_demand&#39;</span><span class="p">,</span> 
+            <span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">&quot;#FF8C42&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;#4A90E2&quot;</span><span class="p">},</span>
+            <span class="n">fill</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">),</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/ecf6a3e49f21d0f70b112b1861191280371bc16003dcc65e17d15b1f55491c73.png" src="_images/ecf6a3e49f21d0f70b112b1861191280371bc16003dcc65e17d15b1f55491c73.png" />
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(&lt;Axes: xlabel=&#39;price&#39;, ylabel=&#39;Density&#39;&gt;, None)
+</pre></div>
+</div>
+</div>
+</div>
+<p>El gráfico 4 de densidad revela una clara segmentación del mercado basada en la demanda, con distribuciones de precios marcadamente diferenciadas. Los vehículos de baja demanda (naranja) presentan una distribución altamente concentrada en el segmento de precios bajos, con picos pronunciados entre <span class="math notranslate nohighlight">\(0-\)</span>7,000 y una cola que se extiende hasta aproximadamente <span class="math notranslate nohighlight">\(15,000, sugiriendo una rápida depreciación y menor retención de valor. En contraste, los vehículos de alta demanda (azul) muestran una distribución más plana y extendida hacia rangos superiores, con densidad relativamente uniforme desde \)</span>10,000 hasta $40,000+, indicando mayor estabilidad en la retención de valor. La minimal superposición entre ambas distribuciones confirma que el nivel de demanda es un predictor robusto del rango de precios, donde los vehículos de alta demanda mantienen valoraciones significativamente superiores y menor volatilidad en sus precios de mercado.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">summary_stats_by_Manufacturer</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">&#39;manufacturer&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">({</span>
+    <span class="s1">&#39;price&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;median&#39;</span><span class="p">,</span> <span class="s1">&#39;std&#39;</span><span class="p">,</span> <span class="s1">&#39;min&#39;</span><span class="p">,</span> <span class="s1">&#39;max&#39;</span><span class="p">,</span> <span class="s1">&#39;count&#39;</span><span class="p">],</span>
+    <span class="s1">&#39;vehicle_age&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;median&#39;</span><span class="p">,</span> <span class="s1">&#39;std&#39;</span><span class="p">,</span> <span class="s1">&#39;min&#39;</span><span class="p">,</span> <span class="s1">&#39;max&#39;</span><span class="p">],</span>
+    <span class="s1">&#39;odometer&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;mean&#39;</span><span class="p">,</span> <span class="s1">&#39;median&#39;</span><span class="p">,</span> <span class="s1">&#39;std&#39;</span><span class="p">,</span> <span class="s1">&#39;min&#39;</span><span class="p">,</span> <span class="s1">&#39;max&#39;</span><span class="p">]</span>
+<span class="p">})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="boxplot">
+<h3>2.2.6. Boxplot<a class="headerlink" href="#boxplot" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#====================================</span>
+<span class="c1"># Diagrama de Caja y Bigotes</span>
+<span class="c1">#====================================</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span>
+    <span class="n">data</span><span class="o">=</span><span class="n">df_no_outliers</span><span class="p">,</span>
+    <span class="n">x</span><span class="o">=</span><span class="s2">&quot;type&quot;</span><span class="p">,</span>
+    <span class="n">y</span><span class="o">=</span><span class="s2">&quot;vehicle_age&quot;</span><span class="p">,</span>
+    <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;high_demand&quot;</span><span class="p">,</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+    <span class="n">showfliers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># Cambia a False si quieres ocultar los outliers</span>
+    <span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">&quot;#FF8C42&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">&quot;#4A90E2&quot;</span><span class="p">}</span>  <span class="c1"># 0 = naranja, 1 = azul</span>
+<span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Distribución de edad del vehículo por tipo y demanda&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Tipo de vehículo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Edad del vehículo (años)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Alta demanda&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/d47a73f605aa829eb38a9f5e7889184bfdf0140e4f08865c048f52a02a934400.png" src="_images/d47a73f605aa829eb38a9f5e7889184bfdf0140e4f08865c048f52a02a934400.png" />
+</div>
+</div>
+<p>El análisis bivariado de la figura 6, exhibe una relación inversa significativa entre la edad del vehículo y su nivel de demanda en el mercado de usados. Los vehículos de alta demanda (categoría 1, en azul) presentan consistentemente distribuciones de edad más bajas, con medianas que oscilan entre 8-12 años, mientras que los vehículos de baja demanda (categoría 0, en naranja) muestran medianas superiores a 15-20 años. Esta tendencia se mantiene transversalmente en todos los tipos de vehículos, siendo particularmente evidente en categorías como offroad, sedan y truck, donde la diferencia entre medianas supera los 5-8 años. La presencia abundante de outliers en ambas categorías sugiere heterogeneidad en los patrones de depreciación y preferencias del consumidor, confirmando que la edad constituye un factor determinante en la percepción de valor y deseabilidad en el mercado secundario automotriz, independientemente del tipo de vehículo.</p>
+</section>
+</section>
+<section id="modelos">
+<h2>2.3 Modelos<a class="headerlink" href="#modelos" title="Link to this heading">#</a></h2>
+<section id="modelo-de-regresion-logistico">
+<h3>2.3.1.  Modelo de Regresión Logístico<a class="headerlink" href="#modelo-de-regresion-logistico" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#===============================================================</span>
+<span class="c1"># Modelo Logistico</span>
+<span class="c1">#===============================================================</span>
+
+<span class="c1">#================================================================</span>
+<span class="c1"># 1. Definición de variables predictoras (X) y variable objetivo (y)</span>
+<span class="c1">#================================================================</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">&quot;high_demand&quot;</span><span class="p">,</span> <span class="s2">&quot;price&quot;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  
+<span class="n">y</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="p">[</span><span class="s2">&quot;high_demand&quot;</span><span class="p">]</span>  
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 2. División Train/Test</span>
+<span class="c1"># ===========================================</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="c1"># =========================================================</span>
+<span class="c1"># 3. Columnas categóricas y numéricas</span>
+<span class="c1"># =========================================================</span>
+<span class="n">categorical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;manufacturer&quot;</span><span class="p">,</span> <span class="s2">&quot;model&quot;</span><span class="p">,</span> <span class="s2">&quot;condition&quot;</span><span class="p">,</span> <span class="s2">&quot;fuel&quot;</span><span class="p">,</span> <span class="s2">&quot;transmission&quot;</span><span class="p">,</span> <span class="s2">&quot;drive&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="s2">&quot;cylinders&quot;</span><span class="p">]</span>  
+<span class="n">numerical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;odometer&quot;</span><span class="p">,</span> <span class="s2">&quot;vehicle_age&quot;</span><span class="p">]</span>  
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 4. Preprocesador</span>
+<span class="c1"># ===========================================</span>
+<span class="n">preprocessor</span> <span class="o">=</span> <span class="n">ColumnTransformer</span><span class="p">(</span><span class="n">transformers</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;cat&quot;</span><span class="p">,</span> <span class="n">OneHotEncoder</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="s2">&quot;first&quot;</span><span class="p">,</span> <span class="n">handle_unknown</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">),</span> <span class="n">categorical_cols</span><span class="p">),</span>  
+    <span class="p">(</span><span class="s2">&quot;num&quot;</span><span class="p">,</span> <span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">numerical_cols</span><span class="p">)</span> 
+<span class="p">])</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 5. Pipeline (preprocesador + modelo)</span>
+<span class="c1"># ===========================================</span>
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;preprocessing&quot;</span><span class="p">,</span> <span class="n">preprocessor</span><span class="p">),</span>  
+    <span class="p">(</span><span class="s2">&quot;classifier&quot;</span><span class="p">,</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span>  <span class="c1"># Aumentamos iteraciones para mejor convergencia</span>
+<span class="p">])</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 6. Configuración de StratifiedKFold</span>
+<span class="c1"># ==========================================</span>
+<span class="n">skf</span> <span class="o">=</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">101</span><span class="p">)</span>  
+<span class="n">cv_scores_stratified</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">skf</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s1">&#39;roc_auc&#39;</span><span class="p">)</span>  
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 7. ParamGrid para optimizar C</span>
+<span class="c1"># ==========================================</span>
+<span class="n">param_grid</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;classifier__C&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 8. GridSearchCV y entrenamiento</span>
+<span class="c1"># ===========================================</span>
+<span class="n">grid_search</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">param_grid</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">skf</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s1">&#39;roc_auc&#39;</span><span class="p">)</span>
+<span class="n">grid_search</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="c1"># Predicciones</span>
+<span class="n">y_pred_regre</span> <span class="o">=</span> <span class="n">grid_search</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="n">acc</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred_regre</span><span class="p">)</span>
+
+<span class="c1"># Probabilidades de clase positiva</span>
+<span class="n">y_proba</span> <span class="o">=</span> <span class="n">grid_search</span><span class="o">.</span><span class="n">best_estimator_</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_test</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 9. Resultados</span>
+<span class="c1"># ===========================================</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Mejor valor de C: </span><span class="si">{</span><span class="n">grid_search</span><span class="o">.</span><span class="n">best_params_</span><span class="p">[</span><span class="s1">&#39;classifier__C&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Mejor ROC AUC en validación cruzada: </span><span class="si">{</span><span class="n">grid_search</span><span class="o">.</span><span class="n">best_score_</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Accuracy en test: </span><span class="si">{</span><span class="n">acc</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📊 Matriz de confusión:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred_regre</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📋 Reporte de clasificación:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_pred_regre</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>El modelo de clasificación muestra un rendimiento sólido. El mejor valor del hiperparámetro “C” fue 10, lo que indica que una menor regularización permite al modelo ajustarse mejor a los datos de entrenamiento, permitiéndo menos errores. En validación cruzada, se obtuvo un ROC AUC de 0.9550, lo que refleja una excelente capacidad para distinguir entre las clases.</p>
+<p>En el conjunto de prueba, el modelo alcanzó una exactitud (accuracy) de 0.8913, lo que significa que aproximadamente el 89% de las predicciones fueron correctas. La matriz de confusión muestra que el modelo clasificó correctamente 12,987 negativos (clase 0); indicando una clasificación de baja demanda y 8,584 positivos (clase 1) de alta demanda, aunque también cometió errores: 1,155 falsos positivos indicando que el modelo predijo que tendrían baja demanda, cuando en realidad eran de alta demanda y 1,475 falsos negativos, los catalogo como de alta demanda, cuando realmente eran de baja demanda.</p>
+<p>El reporte de clasificación indica que la clase 0 tiene una precisión de 0.90 y un recall de 0.92, mientras que la clase 1 tiene una precisión de 0.88 y un recall de 0.85. Las métricas promedio (macro y weighted) se mantienen en torno a 0.89, lo que confirma un rendimiento equilibrado entre ambas clases.</p>
+</section>
+<section id="curva-roc-auc-regresion-logistico">
+<h3>2.3.2. Curva ROC - AUC Regresión Logístico<a class="headerlink" href="#curva-roc-auc-regresion-logistico" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># =================== </span>
+<span class="c1"># Curva ROC </span>
+<span class="c1"># ====================</span>
+<span class="n">fpr</span><span class="p">,</span> <span class="n">tpr</span><span class="p">,</span> <span class="n">thresholds</span> <span class="o">=</span> <span class="n">roc_curve</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">)</span>
+<span class="n">roc_auc</span> <span class="o">=</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">)</span>
+
+<span class="c1"># === Gráfico ROC ===</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fpr</span><span class="p">,</span> <span class="n">tpr</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;AUC = </span><span class="si">{</span><span class="n">roc_auc</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Tasa de Falsos Positivos (FPR)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Tasa de Verdaderos Positivos (TPR)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Curva ROC - Mejor Modelo de GridSearchCV&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+
+
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/8562ca06fdebc4e889c900526a90f21de7ccf41b3d3097be5d6bfe30df9e0f8b.png" src="_images/8562ca06fdebc4e889c900526a90f21de7ccf41b3d3097be5d6bfe30df9e0f8b.png" />
+</div>
+</div>
+<p>El gráfico muestra la Curva ROC, el cual se seleccionó del mejor modelo por medio del GridSearchCV el cual busca el hiperparámetros. La curva ROC representa la relación entre la Tasa de Verdaderos Positivos (TPR) y la Tasa de Falsos Positivos (FPR), permitiendo evaluar la capacidad del modelo para distinguir entre clases.</p>
+<p>La línea azul del gráfico indica el rendimiento del modelo, mientras que la línea diagonal punteada representa el comportamiento de un clasificador aleatorio. El área bajo la curva (AUC) es de 0.957, lo que indica un rendimiento muy alto. Un AUC cercano a 1.0 significa que el modelo tiene una alta capacidad para clasificar correctamente los casos positivos y negativos, minimizando los errores de clasificación.</p>
+</section>
+<section id="modelo-ridge-regresion">
+<h3>2.3.3. Modelo Ridge - Regresión<a class="headerlink" href="#modelo-ridge-regresion" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># =================================</span>
+<span class="c1"># Modelo Ridge - Regresión </span>
+<span class="c1"># =================================</span>
+
+<span class="c1">#================================================================</span>
+<span class="c1"># 1. Definición de variables predictoras (X) y variable objetivo (y)</span>
+<span class="c1">#================================================================</span>
+<span class="n">X1</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># Ajusta &#39;price&#39; a tu variable objetivo</span>
+<span class="n">y2</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="p">[</span><span class="s2">&quot;price&quot;</span><span class="p">]</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 2. División Train/Test</span>
+<span class="c1"># ===========================================</span>
+<span class="n">X_train1</span><span class="p">,</span> <span class="n">X_test1</span><span class="p">,</span> <span class="n">y_train1</span><span class="p">,</span> <span class="n">y_test1</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X1</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+
+<span class="c1"># =========================================================</span>
+<span class="c1"># 3. Columnas categóricas y numéricas</span>
+<span class="c1"># =========================================================</span>
+<span class="n">categorical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;manufacturer&quot;</span><span class="p">,</span> <span class="s2">&quot;model&quot;</span><span class="p">,</span> <span class="s2">&quot;condition&quot;</span><span class="p">,</span> <span class="s2">&quot;fuel&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;transmission&quot;</span><span class="p">,</span> <span class="s2">&quot;drive&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="s2">&quot;cylinders&quot;</span><span class="p">]</span>
+<span class="n">numerical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;odometer&quot;</span><span class="p">,</span> <span class="s2">&quot;vehicle_age&quot;</span><span class="p">]</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 4. Preprocesador</span>
+<span class="c1"># ===========================================</span>
+<span class="n">preprocessor</span> <span class="o">=</span> <span class="n">ColumnTransformer</span><span class="p">(</span><span class="n">transformers</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;cat&quot;</span><span class="p">,</span> <span class="n">OneHotEncoder</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="s2">&quot;first&quot;</span><span class="p">,</span> <span class="n">handle_unknown</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">),</span> <span class="n">categorical_cols</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;num&quot;</span><span class="p">,</span> <span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">numerical_cols</span><span class="p">)</span>
+<span class="p">])</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 5. Pipeline (preprocesador + modelo)</span>
+<span class="c1"># ===========================================</span>
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;preprocessing&quot;</span><span class="p">,</span> <span class="n">preprocessor</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;regressor&quot;</span><span class="p">,</span> <span class="n">Ridge</span><span class="p">())</span>
+<span class="p">])</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 6. Configuración del KFold</span>
+<span class="c1"># ==========================================</span>
+<span class="n">kf</span> <span class="o">=</span> <span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">101</span><span class="p">)</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 7. ParamGrid para alpha</span>
+<span class="c1"># ==========================================</span>
+<span class="n">param_grid</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;regressor__alpha&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 8. GridSearchCV - entrenamiento - predcciones</span>
+<span class="c1"># ===========================================</span>
+
+<span class="n">grid_search</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">param_grid</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">kf</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">&quot;r2&quot;</span><span class="p">)</span>
+<span class="n">grid_search</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train1</span><span class="p">,</span> <span class="n">y_train1</span><span class="p">)</span>
+
+<span class="n">best_alpha</span> <span class="o">=</span> <span class="n">grid_search</span><span class="o">.</span><span class="n">best_params_</span><span class="p">[</span><span class="s2">&quot;regressor__alpha&quot;</span><span class="p">]</span>
+<span class="n">y_pred_ridge</span> <span class="o">=</span> <span class="n">grid_search</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test1</span><span class="p">)</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 9. Resultados</span>
+<span class="c1"># ===========================================</span>
+<span class="n">mae</span> <span class="o">=</span> <span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_test1</span><span class="p">,</span> <span class="n">y_pred_ridge</span><span class="p">)</span>
+<span class="n">rmse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_test1</span><span class="p">,</span> <span class="n">y_pred_ridge</span><span class="p">))</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_test1</span><span class="p">,</span> <span class="n">y_pred_ridge</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Mejor alpha (Ridge): </span><span class="si">{</span><span class="n">best_alpha</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📏 MAE: </span><span class="si">{</span><span class="n">mae</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📏 RMSE: </span><span class="si">{</span><span class="n">rmse</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📈 R² en test: </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>✅ Mejor alpha (Ridge): 0.1
+📏 MAE: 3556.29
+📏 RMSE: 5979.12
+📈 R² en test: 0.7424
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="modelo-lasso-regresion">
+<h3>2.3.4. Modelo Lasso - Regresión<a class="headerlink" href="#modelo-lasso-regresion" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># =============================</span>
+<span class="c1"># Modelo Lasso - Regresión </span>
+<span class="c1"># =============================</span>
+
+<span class="c1">#================================================================</span>
+<span class="c1"># 1. Definición de variables predictoras (X) y variable objetivo (y)</span>
+<span class="c1">#================================================================</span>
+<span class="n">X2</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># Ajusta &#39;price&#39; a tu variable objetivo</span>
+<span class="n">y2</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="p">[</span><span class="s2">&quot;price&quot;</span><span class="p">]</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 2. División Train/Test</span>
+<span class="c1"># ===========================================</span>
+<span class="n">X_train2</span><span class="p">,</span> <span class="n">X_test2</span><span class="p">,</span> <span class="n">y_train2</span><span class="p">,</span> <span class="n">y_test2</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X2</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="c1"># =========================================================</span>
+<span class="c1"># 3. Columnas categóricas y numéricas</span>
+<span class="c1"># =========================================================</span>
+<span class="n">categorical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;manufacturer&quot;</span><span class="p">,</span> <span class="s2">&quot;model&quot;</span><span class="p">,</span> <span class="s2">&quot;condition&quot;</span><span class="p">,</span> <span class="s2">&quot;fuel&quot;</span><span class="p">,</span>
+                    <span class="s2">&quot;transmission&quot;</span><span class="p">,</span> <span class="s2">&quot;drive&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="s2">&quot;cylinders&quot;</span><span class="p">]</span>
+<span class="n">numerical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;odometer&quot;</span><span class="p">,</span> <span class="s2">&quot;vehicle_age&quot;</span><span class="p">]</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 4. Preprocesador</span>
+<span class="c1"># ===========================================</span>
+<span class="n">preprocessor</span> <span class="o">=</span> <span class="n">ColumnTransformer</span><span class="p">(</span><span class="n">transformers</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;cat&quot;</span><span class="p">,</span> <span class="n">OneHotEncoder</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="s2">&quot;first&quot;</span><span class="p">,</span> <span class="n">handle_unknown</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">),</span> <span class="n">categorical_cols</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;num&quot;</span><span class="p">,</span> <span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">numerical_cols</span><span class="p">)</span>
+<span class="p">])</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 5. Pipeline (preprocesador + modelo)</span>
+<span class="c1"># ===========================================</span>
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;preprocessing&quot;</span><span class="p">,</span> <span class="n">preprocessor</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;regressor&quot;</span><span class="p">,</span> <span class="n">Lasso</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">2000</span><span class="p">))</span>
+<span class="p">])</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 6. Configuración del KFold</span>
+<span class="c1"># ==========================================</span>
+<span class="n">kf</span> <span class="o">=</span> <span class="n">KFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">101</span><span class="p">)</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 7. ParamGrid para alpha</span>
+<span class="c1"># ==========================================</span>
+<span class="n">param_grid</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;regressor__alpha&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 8. GridSearchCV - entrenamiento y predicciones</span>
+<span class="c1"># ===========================================</span>
+<span class="n">grid_search</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">param_grid</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">kf</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">&quot;r2&quot;</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">grid_search</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train2</span><span class="p">,</span> <span class="n">y_train2</span><span class="p">)</span>
+
+
+<span class="n">best_alpha</span> <span class="o">=</span> <span class="n">grid_search</span><span class="o">.</span><span class="n">best_params_</span><span class="p">[</span><span class="s2">&quot;regressor__alpha&quot;</span><span class="p">]</span>
+<span class="n">y_pred_lasso</span> <span class="o">=</span> <span class="n">grid_search</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test2</span><span class="p">)</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 9. Resultados</span>
+<span class="c1"># ===========================================</span>
+<span class="n">mae</span> <span class="o">=</span> <span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_test2</span><span class="p">,</span> <span class="n">y_pred_lasso</span><span class="p">)</span>
+<span class="n">rmse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_test2</span><span class="p">,</span> <span class="n">y_pred_lasso</span><span class="p">))</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_test2</span><span class="p">,</span> <span class="n">y_pred_lasso</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Mejor alpha (Lasso): </span><span class="si">{</span><span class="n">best_alpha</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📏 MAE: </span><span class="si">{</span><span class="n">mae</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📏 RMSE: </span><span class="si">{</span><span class="n">rmse</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📈 R² en test: </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>✅ Mejor alpha (Lasso): 0.01
+📏 MAE: 3549.92
+📏 RMSE: 5977.50
+📈 R² en test: 0.7425
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="grafico-reales-vs-predichos-ridge-lasso-regresion">
+<h3>2.3.5. Gráfico Reales VS Predichos Ridge - Lasso Regresión<a class="headerlink" href="#grafico-reales-vs-predichos-ridge-lasso-regresion" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ================================</span>
+<span class="c1"># Gráfico Reales Vs Predicho</span>
+<span class="c1">#=================================</span>
+
+<span class="n">r2_lasso</span> <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_test2</span><span class="p">,</span> <span class="n">y_pred_lasso</span><span class="p">)</span>
+<span class="n">rmse_lasso</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_test2</span><span class="p">,</span> <span class="n">y_pred_lasso</span><span class="p">))</span>
+
+<span class="n">r2_ridge</span> <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_test1</span><span class="p">,</span> <span class="n">y_pred_ridge</span><span class="p">)</span>
+<span class="n">rmse_ridge</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_test1</span><span class="p">,</span> <span class="n">y_pred_ridge</span><span class="p">))</span>
+
+<span class="c1"># === Gráfico comparativo ===</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+
+<span class="c1"># ===Puntos para Lasso ====</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_test2</span><span class="p">,</span> <span class="n">y_pred_lasso</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Lasso (R²=</span><span class="si">{</span><span class="n">r2_lasso</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, RMSE=</span><span class="si">{</span><span class="n">rmse_lasso</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+
+<span class="c1"># ===Puntos para Ridge ====</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_test1</span><span class="p">,</span> <span class="n">y_pred_ridge</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;orange&quot;</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">&#39;s&#39;</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;Ridge (R²=</span><span class="si">{</span><span class="n">r2_ridge</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, RMSE=</span><span class="si">{</span><span class="n">rmse_ridge</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+
+<span class="c1"># ===Línea de referencia ===</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">y_test1</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">y_test1</span><span class="o">.</span><span class="n">max</span><span class="p">()],</span>
+         <span class="p">[</span><span class="n">y_test2</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">y_test2</span><span class="o">.</span><span class="n">max</span><span class="p">()],</span>
+         <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Referencia y = x&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Valor Real&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor Predicho&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación Predichos vs Reales: Lasso vs Ridge&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/2300ca9e138c7a8bb8d0bd2c25f8bc748096ba6e8c6a469f4655c86d7da2fff7.png" src="_images/2300ca9e138c7a8bb8d0bd2c25f8bc748096ba6e8c6a469f4655c86d7da2fff7.png" />
+</div>
+</div>
+<p>El gráfico muestra una comparación entre los valores reales y los valores predichos por los modelos de regresión Lasso y Ridge. Ambos modelos presentan un rendimiento muy similar, con coeficientes de determinación R² cercanos a 0.743 y errores cuadráticos medios (RMSE) alrededor de 5978. Esto indica que ambos modelos explican aproximadamente el 74% de la variabilidad en los datos.</p>
+<p>Visualmente, los puntos se agrupan en torno a la línea de referencia y = x, lo que sugiere que las predicciones tienden a acercarse a los valores reales. Sin embargo, se observa cierta dispersión, lo que indica que hay casos donde las predicciones se desvían del valor ideal. La superposición de los puntos de ambos modelos también refleja que sus comportamientos son prácticamente equivalentes en este conjunto de datos. Además, se logra aperciar que hay algunas predicciones que para el precio son negativos, esto es debido al que el modelo no se puedo ajustar correctamente a todos el conjunto de datos.</p>
+<p>Este tipo de gráfico es útil para evaluar la precisión de los modelos y confirmar que, aunque Lasso y Ridge tienen ligeras diferencias en sus penalizaciones, en este caso ofrecen resultados muy parecidos</p>
+</section>
+<section id="modelo-knn-regresion">
+<h3>2.3.6. Modelo KNN - REGRESIÓN<a class="headerlink" href="#modelo-knn-regresion" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ==================================</span>
+<span class="c1"># KNN REGRESIÓN </span>
+<span class="c1"># ==================================</span>
+
+<span class="c1">#================================================================</span>
+<span class="c1"># 1. Definición de variables predictoras (X) y variable objetivo (y)</span>
+<span class="c1">#================================================================</span>
+<span class="n">X3</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">&quot;price&quot;</span><span class="p">,</span> <span class="s2">&quot;high_demand&quot;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># Excluir price (es el target) y high_demand</span>
+<span class="n">y3</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="p">[</span><span class="s2">&quot;price&quot;</span><span class="p">]</span>  <span class="c1"># Variable objetivo es price (regresión)</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 2. División Train/Test</span>
+<span class="c1"># ===========================================</span>
+<span class="n">X_train3</span><span class="p">,</span> <span class="n">X_test3</span><span class="p">,</span> <span class="n">y_train3</span><span class="p">,</span> <span class="n">y_test3</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">X3</span><span class="p">,</span> <span class="n">y3</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span>
+<span class="p">)</span>
+
+<span class="c1"># =========================================================</span>
+<span class="c1"># 3. Columnas categóricas y numéricas</span>
+<span class="c1"># =========================================================</span>
+<span class="n">categorical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;manufacturer&quot;</span><span class="p">,</span> <span class="s2">&quot;model&quot;</span><span class="p">,</span> <span class="s2">&quot;condition&quot;</span><span class="p">,</span> <span class="s2">&quot;fuel&quot;</span><span class="p">,</span> <span class="s2">&quot;transmission&quot;</span><span class="p">,</span> <span class="s2">&quot;drive&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="s2">&quot;cylinders&quot;</span><span class="p">]</span>
+<span class="n">numerical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;odometer&quot;</span><span class="p">,</span> <span class="s2">&quot;vehicle_age&quot;</span><span class="p">]</span>
+
+<span class="c1"># # ===========================================</span>
+<span class="c1"># 4. Preprocesador</span>
+<span class="c1"># ===========================================</span>
+<span class="n">preprocessor</span> <span class="o">=</span> <span class="n">ColumnTransformer</span><span class="p">(</span><span class="n">transformers</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;cat&quot;</span><span class="p">,</span> <span class="n">OneHotEncoder</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="s2">&quot;first&quot;</span><span class="p">,</span> <span class="n">handle_unknown</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">),</span> <span class="n">categorical_cols</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;num&quot;</span><span class="p">,</span> <span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">numerical_cols</span><span class="p">)</span>
+<span class="p">])</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 5. Pipeline (preprocesador + modelo)</span>
+<span class="c1"># ===========================================</span>
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;preprocessing&quot;</span><span class="p">,</span> <span class="n">preprocessor</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;regressor&quot;</span><span class="p">,</span> <span class="n">KNeighborsRegressor</span><span class="p">())</span>
+<span class="p">])</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 6. ParamGrid para k</span>
+<span class="c1"># ==========================================</span>
+<span class="n">param_grid</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;regressor__n_neighbors&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">21</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 7. GridSearchCV - entrenamiento y predicciones</span>
+<span class="c1"># ===========================================</span>
+<span class="n">grid_search</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">param_grid</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s1">&#39;r2&#39;</span><span class="p">)</span>
+<span class="n">grid_search</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train3</span><span class="p">,</span> <span class="n">y_train3</span><span class="p">)</span>
+
+<span class="c1"># Predicciones</span>
+<span class="n">y_pred_knn</span> <span class="o">=</span> <span class="n">grid_search</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test3</span><span class="p">)</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 9. Resultados</span>
+<span class="c1"># ===========================================</span>
+<span class="n">mse</span> <span class="o">=</span> <span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_test3</span><span class="p">,</span> <span class="n">y_pred_knn</span><span class="p">)</span>
+<span class="n">rmse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mse</span><span class="p">)</span>
+<span class="n">mae</span> <span class="o">=</span> <span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_test3</span><span class="p">,</span> <span class="n">y_pred_knn</span><span class="p">)</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_test3</span><span class="p">,</span> <span class="n">y_pred_knn</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RESULTADOS - KNN REGRESIÓN&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Mejor valor de n_neighbors: </span><span class="si">{</span><span class="n">grid_search</span><span class="o">.</span><span class="n">best_params_</span><span class="p">[</span><span class="s1">&#39;regressor__n_neighbors&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Mejor R² en validación cruzada: </span><span class="si">{</span><span class="n">grid_search</span><span class="o">.</span><span class="n">best_score_</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ R² en test: </span><span class="si">{</span><span class="n">r2</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ MSE: </span><span class="si">{</span><span class="n">mse</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ RMSE: </span><span class="si">{</span><span class="n">rmse</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ MAE: </span><span class="si">{</span><span class="n">mae</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">60</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>============================================================
+RESULTADOS - KNN REGRESIÓN
+============================================================
+✅ Mejor valor de n_neighbors: 3
+✅ Mejor R² en validación cruzada: 0.7874
+✅ R² en test: 0.8008
+✅ MSE: 27643200.91
+✅ RMSE: 5257.68
+✅ MAE: 2616.89
+============================================================
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="graficos-reales-vs-predicho-knn-regresion">
+<h3>2.3.7. Gráficos Reales VS Predicho KNN- Regresión<a class="headerlink" href="#graficos-reales-vs-predicho-knn-regresion" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#=======================================================</span>
+<span class="c1"># Gráfico de Reales VS Predicho</span>
+<span class="c1">#=======================================================</span>
+
+<span class="c1"># Calculamos las métricas</span>
+<span class="n">r2_knn</span> <span class="o">=</span> <span class="n">r2_score</span><span class="p">(</span><span class="n">y_test3</span><span class="p">,</span> <span class="n">y_pred_knn</span><span class="p">)</span>
+<span class="n">rmse_knn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">mean_squared_error</span><span class="p">(</span><span class="n">y_test3</span><span class="p">,</span> <span class="n">y_pred_knn</span><span class="p">))</span>
+
+<span class="c1"># === Gráfico comparativo ===</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+
+<span class="c1"># ===Puntos para KNeighborsRegressor ====</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_test3</span><span class="p">,</span> <span class="n">y_pred_knn</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;blue&quot;</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;KNeighborsRegressor (R²=</span><span class="si">{</span><span class="n">r2_knn</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, RMSE=</span><span class="si">{</span><span class="n">rmse_knn</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">)</span>
+
+<span class="c1"># ===Línea de referencia ===</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="n">y_test3</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">y_test3</span><span class="o">.</span><span class="n">max</span><span class="p">()],</span>
+         <span class="p">[</span><span class="n">y_test3</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">y_test3</span><span class="o">.</span><span class="n">max</span><span class="p">()],</span>
+         <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Referencia y = x&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Valor Real&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor Predicho&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación Predichos vs Reales: KNeighborsRegressor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/bbe4e20a0192ccc0245db8527cc1e065929dcccff8ab956abe800ab67758ce99.png" src="_images/bbe4e20a0192ccc0245db8527cc1e065929dcccff8ab956abe800ab67758ce99.png" />
+</div>
+</div>
+<p>El gráfico muestra la relación entre los valores reales y los valores predichos por el modelo KNeighborsRegressor. La línea roja representa la referencia ideal donde las predicciones coinciden exactamente con los valores reales (y = x), mientras que los puntos azules corresponden a las predicciones del modelo.</p>
+<p>El coeficiente de determinación R² = 0.801 indica que el modelo explica aproximadamente el 80.1% de la variabilidad de los datos, lo cual representa un buen nivel de ajuste. El RMSE = 5257.680 refleja el error promedio en las predicciones, lo que permite evaluar la precisión del modelo.</p>
+<p>Visualmente, los puntos se agrupan en torno a la línea de referencia, aunque se observa cierta dispersión, lo que indica que hay casos donde el modelo no predice con exactitud. En general, el modelo muestra un rendimiento sólido, aunque podría beneficiarse de ajustes adicionales para mejorar la precisión en casos extremos.</p>
+</section>
+<section id="knn-clasificacion">
+<h3>2.3.8. KNN CLASIFICACIÓN<a class="headerlink" href="#knn-clasificacion" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ========================================= </span>
+<span class="c1"># KNN CLASIFICACIÓN </span>
+<span class="c1"># =========================================</span>
+
+
+<span class="c1">#================================================================</span>
+<span class="c1"># 1. Definición de variables predictoras (X) y variable objetivo (y)</span>
+<span class="c1">#================================================================</span>
+<span class="n">X4</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s2">&quot;high_demand&quot;</span><span class="p">,</span> <span class="s2">&quot;price&quot;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># Excluir high_demand (es el target) y price</span>
+<span class="n">y4</span> <span class="o">=</span> <span class="n">df_no_outliers</span><span class="p">[</span><span class="s2">&quot;high_demand&quot;</span><span class="p">]</span>  <span class="c1"># Variable objetivo es high_demand (clasificación)</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 2. División Train/Test</span>
+<span class="c1"># ===========================================</span>
+<span class="n">X_train4</span><span class="p">,</span> <span class="n">X_test4</span><span class="p">,</span> <span class="n">y_train4</span><span class="p">,</span> <span class="n">y_test4</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">X4</span><span class="p">,</span> <span class="n">y4</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span>
+<span class="p">)</span>
+
+<span class="c1"># =========================================================</span>
+<span class="c1"># 3. Columnas categóricas y numéricas</span>
+<span class="c1"># =========================================================</span>
+<span class="n">categorical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;manufacturer&quot;</span><span class="p">,</span> <span class="s2">&quot;model&quot;</span><span class="p">,</span> <span class="s2">&quot;condition&quot;</span><span class="p">,</span> <span class="s2">&quot;fuel&quot;</span><span class="p">,</span> <span class="s2">&quot;transmission&quot;</span><span class="p">,</span> <span class="s2">&quot;drive&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="s2">&quot;year&quot;</span><span class="p">,</span> <span class="s2">&quot;cylinders&quot;</span><span class="p">]</span>
+<span class="n">numerical_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;odometer&quot;</span><span class="p">,</span> <span class="s2">&quot;vehicle_age&quot;</span><span class="p">]</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 4. Preprocesador</span>
+<span class="c1"># ===========================================</span>
+<span class="n">preprocessor</span> <span class="o">=</span> <span class="n">ColumnTransformer</span><span class="p">(</span><span class="n">transformers</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;cat&quot;</span><span class="p">,</span> <span class="n">OneHotEncoder</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="s2">&quot;first&quot;</span><span class="p">,</span> <span class="n">handle_unknown</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">),</span> <span class="n">categorical_cols</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;num&quot;</span><span class="p">,</span> <span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">numerical_cols</span><span class="p">)</span>
+<span class="p">])</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 5. Pipeline (preprocesador + modelo)</span>
+<span class="c1"># ===========================================</span>
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">Pipeline</span><span class="p">(</span><span class="n">steps</span><span class="o">=</span><span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;preprocessing&quot;</span><span class="p">,</span> <span class="n">preprocessor</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;classifier&quot;</span><span class="p">,</span> <span class="n">KNeighborsClassifier</span><span class="p">())</span>
+<span class="p">])</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 6. ParamGrid para k</span>
+<span class="c1"># ==========================================</span>
+<span class="n">param_grid</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;classifier__n_neighbors&#39;</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">21</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 7. Configuración del StratifedKFold</span>
+<span class="c1"># ==========================================</span>
+<span class="n">skf</span> <span class="o">=</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># 8. GridSearchCV - entrenamiento y predicciones</span>
+<span class="c1"># ===========================================</span>
+<span class="n">grid_search</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span><span class="n">pipeline</span><span class="p">,</span> <span class="n">param_grid</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">skf</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s1">&#39;roc_auc&#39;</span><span class="p">)</span>
+<span class="n">grid_search</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train4</span><span class="p">,</span> <span class="n">y_train4</span><span class="p">)</span>
+
+<span class="c1"># Predicciones</span>
+<span class="n">y_pred_knn</span> <span class="o">=</span> <span class="n">grid_search</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test4</span><span class="p">)</span>
+
+<span class="c1"># Probabilidades de clase positiva</span>
+<span class="n">y_proba</span> <span class="o">=</span> <span class="n">grid_search</span><span class="o">.</span><span class="n">best_estimator_</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_test</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+
+<span class="c1"># ===========================================</span>
+<span class="c1"># Resultados</span>
+<span class="c1"># ===========================================</span>
+<span class="n">acc</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test4</span><span class="p">,</span> <span class="n">y_pred_knn</span><span class="p">)</span>
+<span class="n">roc_auc</span> <span class="o">=</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_test4</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">)</span>
+
+<span class="c1"># === 11. Resultados ===</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;RESULTADOS - KNN CLASIFICACIÓN&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Mejor valor de n_neighbors: </span><span class="si">{</span><span class="n">grid_search</span><span class="o">.</span><span class="n">best_params_</span><span class="p">[</span><span class="s1">&#39;classifier__n_neighbors&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Mejor ROC AUC en validación cruzada: </span><span class="si">{</span><span class="n">grid_search</span><span class="o">.</span><span class="n">best_score_</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Accuracy en test: </span><span class="si">{</span><span class="n">acc</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ ROC AUC en test: </span><span class="si">{</span><span class="n">roc_auc</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📊 Matriz de confusión:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_test4</span><span class="p">,</span> <span class="n">y_pred_knn</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📋 Reporte de clasificación:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">classification_report</span><span class="p">(</span><span class="n">y_test4</span><span class="p">,</span> <span class="n">y_pred_knn</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">60</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>============================================================
+RESULTADOS - KNN CLASIFICACIÓN
+============================================================
+✅ Mejor valor de n_neighbors: 15
+✅ Mejor ROC AUC en validación cruzada: 0.9587
+✅ Accuracy en test: 0.8945
+✅ ROC AUC en test: 0.9626
+
+📊 Matriz de confusión:
+[[12780  1362]
+ [ 1191  8868]]
+
+📋 Reporte de clasificación:
+              precision    recall  f1-score   support
+
+           0       0.91      0.90      0.91     14142
+           1       0.87      0.88      0.87     10059
+
+    accuracy                           0.89     24201
+   macro avg       0.89      0.89      0.89     24201
+weighted avg       0.89      0.89      0.89     24201
+
+============================================================
+</pre></div>
+</div>
+</div>
+</div>
+<p>El modelo de clasificación KNN se evaluó con distintos valores de vecinos cercanos, y el mejor resultado se obtuvo con n_neighbors = 15. En validación cruzada el desempeño alcanzado con un ROC AUC de 0.9587, y en el conjunto de prueba logró una exactitud (accuracy) de 0.8945 y un ROC AUC de 0.9626, lo que indica una alta capacidad de discriminar entre clases.</p>
+<p>La matriz de confusión muestra que el modelo clasificó correctamente 12,780 casos negativos (clase 0) y 8,868 positivos (clase 1), mientras que cometió 1,362 falsos positivos y 1,191 falsos negativos, es decir no estaban en las clases correspondientes. Esto refleja un buen equilibrio entre sensibilidad y especificidad.</p>
+<p>El reporte de clasificación indica que la clase 0 tiene una precisión de 0.91 y una recall de 0.90, mientras que la clase 1 tiene una precisión de 0.87 y un recall de 0.88. Las métricas promedio (macro y weighted) se mantienen en torno a 0.89, lo que confirma un buen rendimiento y equilibrio del modelo.</p>
+</section>
+<section id="grafico-roc-auc-para-knn-clasificacion">
+<h3>2.3.9. Gráfico ROC-AUC para KNN Clasificación<a class="headerlink" href="#grafico-roc-auc-para-knn-clasificacion" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># =========================================</span>
+<span class="c1"># Gráfico ROC-AUC para KNN Clasificación </span>
+<span class="c1"># =========================================</span>
+
+<span class="c1"># Calcular curva ROC</span>
+<span class="n">fpr</span><span class="p">,</span> <span class="n">tpr</span><span class="p">,</span> <span class="n">thresholds</span> <span class="o">=</span> <span class="n">roc_curve</span><span class="p">(</span><span class="n">y_test4</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">)</span>
+<span class="n">roc_auc</span> <span class="o">=</span> <span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_test4</span><span class="p">,</span> <span class="n">y_proba</span><span class="p">)</span>
+
+<span class="c1"># Crear gráfico ROC</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">fpr</span><span class="p">,</span> <span class="n">tpr</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;KNN (AUC = </span><span class="si">{</span><span class="n">roc_auc</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;blue&#39;</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Random Classifier&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Tasa de Falsos Positivos (FPR)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Tasa de Verdaderos Positivos (TPR)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Curva ROC - KNN Clasificación (High Demand)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📊 ROC-AUC Score: </span><span class="si">{</span><span class="n">roc_auc</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📊 Interpretación: </span><span class="si">{</span><span class="s1">&#39;Excelente&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">roc_auc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.9</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;Bueno&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">roc_auc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.8</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;Regular&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">roc_auc</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.7</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;Mejorable&#39;</span><span class="si">}</span><span class="s2"> modelo de clasificación&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/546906ec9bb550d137d8977bde2ff4f6b99a92789f5d4e328bb64030055f3003.png" src="_images/546906ec9bb550d137d8977bde2ff4f6b99a92789f5d4e328bb64030055f3003.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>📊 ROC-AUC Score: 0.9626
+📊 Interpretación: Excelente modelo de clasificación
+</pre></div>
+</div>
+</div>
+</div>
+<p>Con un AUC de 0.963, el modelo tiene un desempeño excelente. Esto significa que es muy bueno para detectar correctamente los casos positivos sin cometer muchos errores, lo que implica un modelo confiable y preciso para este tipo de clasificación.</p>
+</section>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="conclusion">
+<h1>2.4. Conclusión<a class="headerlink" href="#conclusion" title="Link to this heading">#</a></h1>
+<p>El mejor modelo de regresión para estimar el precio de acuerdo a las métricas encontradas es KKN de REGRESIÓN, ya que presenta un R2 de 80.1% en comparación con el modelo Rigde y Lasso que presentaron un R2 de 74.2%. Además, se muestra que gracias a la métrica del RMSE es menor en KNN de regresión (5258) en comparación con el RMSE de Rigde y Lasso (5979). Por lo que el mejor modelo que puede estimar mejor el valor de precio es KNN de REGRESIÓN</p>
+<p>Para el mejor modelo de clasificación que permite estimar, si un vehículo es de alta o baja de manda, es el KNN de CLASIFICACIÓN. Puesto que con un knn_neighbors = 15 obtuvo un ROC AUC de de 0.963 y una accuracy de 0.895, en comparación con Clasificación para Ridge y Lasso que obtuvieron 0.957 y 0.891 respectivamente. También, en logra presentar un buen balance entre precisión y recall. Aunque ambos modelos son muy efectivos, KNN Clasificación ofrece una ligera ventaja en capacidad de discriminación, por lo que se recomienda como el mejor modelo para predecir alta demanda.</p>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="miniproject1.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">1. Mini Proyecto-1:</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">2. Mini proyecto #2</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proyecto-integrador-de-aprendizaje-automatico-ridge-lasso-logistico-knn">2.1. Proyecto Integrador de Aprendizaje Automático Ridge - Lasso - Logistico - KNN</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-exploratorio-de-datos">2.2. Análisis exploratorio de datos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias-y-dataset">2.2.1. Librerias y Dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#carga-y-exploracion-del-dataset">2.2.2. Carga y Exploración del Dataset</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#diagrama-de-caja-y-bigotes">2.2.3. Diagrama de Caja y Bigotes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tratamiento-de-valores-atipicos">2.2.4. Tratamiento de Valores Atípicos</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#histograma-y-diagrama-de-densidad">2.2.5. Histograma y diagrama de Densidad</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#boxplot">2.2.6. Boxplot</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#modelos">2.3 Modelos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-de-regresion-logistico">2.3.1.  Modelo de Regresión Logístico</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#curva-roc-auc-regresion-logistico">2.3.2. Curva ROC - AUC Regresión Logístico</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-ridge-regresion">2.3.3. Modelo Ridge - Regresión</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-lasso-regresion">2.3.4. Modelo Lasso - Regresión</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grafico-reales-vs-predichos-ridge-lasso-regresion">2.3.5. Gráfico Reales VS Predichos Ridge - Lasso Regresión</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#modelo-knn-regresion">2.3.6. Modelo KNN - REGRESIÓN</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#graficos-reales-vs-predicho-knn-regresion">2.3.7. Gráficos Reales VS Predicho KNN- Regresión</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#knn-clasificacion">2.3.8. KNN CLASIFICACIÓN</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grafico-roc-auc-para-knn-clasificacion">2.3.9. Gráfico ROC-AUC para KNN Clasificación</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">2.4. Conclusión</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
