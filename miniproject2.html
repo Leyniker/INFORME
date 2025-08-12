@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>2. Mini proyecto #2 &#8212; My sample book</title>
+    <title>2. Mini Proyecto #2: &#8212; My sample book</title>
   
   
   
@@ -62,7 +62,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'miniproject2';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="prev" title="1. Mini Proyecto-1:" href="miniproject1.html" />
+    <link rel="prev" title="1. Mini Proyecto #1:" href="miniproject1.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -181,9 +181,8 @@
             </li>
         </ul>
         <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="miniproject1.html">1. Mini Proyecto-1:</a></li>
-<li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Mini proyecto #2</a></li>
-
+<li class="toctree-l1"><a class="reference internal" href="miniproject1.html">1. Mini Proyecto #1:</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Mini Proyecto #2:</a></li>
 </ul>
 
     </div>
@@ -369,7 +368,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>2. Mini proyecto #2</h1>
+    <h1>2. Mini Proyecto #2:</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -379,7 +378,6 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">2. Mini proyecto #2</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proyecto-integrador-de-aprendizaje-automatico-ridge-lasso-logistico-knn">2.1. Proyecto Integrador de Aprendizaje Automático Ridge - Lasso - Logistico - KNN</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-exploratorio-de-datos">2.2. Análisis exploratorio de datos</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias-y-dataset">2.2.1. Librerias y Dataset</a></li>
@@ -402,11 +400,8 @@ document.write(`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grafico-roc-auc-para-knn-clasificacion">2.3.9. Gráfico ROC-AUC para KNN Clasificación</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">2.4. Conclusión</a></li>
 </ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">2.4. Conclusión</a></li>
-</ul>
-
             </nav>
         </div>
     </div>
@@ -418,7 +413,7 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="mini-proyecto-2">
-<h1>2. Mini proyecto #2<a class="headerlink" href="#mini-proyecto-2" title="Link to this heading">#</a></h1>
+<h1>2. Mini Proyecto #2:<a class="headerlink" href="#mini-proyecto-2" title="Link to this heading">#</a></h1>
 <section id="proyecto-integrador-de-aprendizaje-automatico-ridge-lasso-logistico-knn">
 <h2>2.1. Proyecto Integrador de Aprendizaje Automático Ridge - Lasso - Logistico - KNN<a class="headerlink" href="#proyecto-integrador-de-aprendizaje-automatico-ridge-lasso-logistico-knn" title="Link to this heading">#</a></h2>
 <p>El presente ejercicio corresponde a un análisis del mercado de vehículos usados a partir del dataset [<code class="docutils literal notranslate"><span class="pre">Craigslist</span> <span class="pre">Cars</span> <span class="pre">&amp;</span> <span class="pre">Trucks</span> <span class="pre">Data</span></code>] (<a class="reference external" href="https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data/data">https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data/data</a>) publicado en <em>Kaggle</em> y tiene como objetivo construir modelos mediante los algoritmos: K-Nearest Neighbors (KNN), Logístico, Lasso y Ridge, con el objeto de identificar si un vehículo está en alta demanda según la mediana de precios (clasificación) y  predecir el precio del vehículo a partir de variables como año, kilometraje y antigüedad del vehículo (predicción).</p>
@@ -1831,11 +1826,11 @@ weighted avg       0.89      0.89      0.89     24201
 <p>Con un AUC de 0.963, el modelo tiene un desempeño excelente. Esto significa que es muy bueno para detectar correctamente los casos positivos sin cometer muchos errores, lo que implica un modelo confiable y preciso para este tipo de clasificación.</p>
 </section>
 </section>
-</section>
-<section class="tex2jax_ignore mathjax_ignore" id="conclusion">
-<h1>2.4. Conclusión<a class="headerlink" href="#conclusion" title="Link to this heading">#</a></h1>
+<section id="conclusion">
+<h2>2.4. Conclusión<a class="headerlink" href="#conclusion" title="Link to this heading">#</a></h2>
 <p>El mejor modelo de regresión para estimar el precio de acuerdo a las métricas encontradas es KKN de REGRESIÓN, ya que presenta un R2 de 80.1% en comparación con el modelo Rigde y Lasso que presentaron un R2 de 74.2%. Además, se muestra que gracias a la métrica del RMSE es menor en KNN de regresión (5258) en comparación con el RMSE de Rigde y Lasso (5979). Por lo que el mejor modelo que puede estimar mejor el valor de precio es KNN de REGRESIÓN</p>
 <p>Para el mejor modelo de clasificación que permite estimar, si un vehículo es de alta o baja de manda, es el KNN de CLASIFICACIÓN. Puesto que con un knn_neighbors = 15 obtuvo un ROC AUC de de 0.963 y una accuracy de 0.895, en comparación con Clasificación para Ridge y Lasso que obtuvieron 0.957 y 0.891 respectivamente. También, en logra presentar un buen balance entre precisión y recall. Aunque ambos modelos son muy efectivos, KNN Clasificación ofrece una ligera ventaja en capacidad de discriminación, por lo que se recomienda como el mejor modelo para predecir alta demanda.</p>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -1874,7 +1869,7 @@ weighted avg       0.89      0.89      0.89     24201
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">1. Mini Proyecto-1:</p>
+        <p class="prev-next-title">1. Mini Proyecto #1:</p>
       </div>
     </a>
 </div>
@@ -1893,7 +1888,6 @@ weighted avg       0.89      0.89      0.89     24201
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">2. Mini proyecto #2</a><ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#proyecto-integrador-de-aprendizaje-automatico-ridge-lasso-logistico-knn">2.1. Proyecto Integrador de Aprendizaje Automático Ridge - Lasso - Logistico - KNN</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-exploratorio-de-datos">2.2. Análisis exploratorio de datos</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#librerias-y-dataset">2.2.1. Librerias y Dataset</a></li>
@@ -1916,11 +1910,8 @@ weighted avg       0.89      0.89      0.89     24201
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#grafico-roc-auc-para-knn-clasificacion">2.3.9. Gráfico ROC-AUC para KNN Clasificación</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">2.4. Conclusión</a></li>
 </ul>
-</li>
-<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">2.4. Conclusión</a></li>
-</ul>
-
   </nav></div>
 
 </div></div>
