@@ -62,6 +62,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'miniproject2';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Clasificación de Riesgo en Pacientes con Diabetes: Comparativa de Modelos Clásicos de Machine Learning Frente a Propuesta de Modelo Híbrido" href="c03_proyectoFinal/diabetes_classifier_abstract.html" />
     <link rel="prev" title="1. Mini Proyecto #1:" href="miniproject1.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -183,6 +184,12 @@
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="miniproject1.html">1. Mini Proyecto #1:</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">2. Mini Proyecto #2:</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="c03_proyectoFinal/diabetes_classifier_abstract.html">Clasificación de Riesgo en Pacientes con Diabetes: Comparativa de Modelos Clásicos de Machine Learning Frente a Propuesta de Modelo Híbrido</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="c03_proyectoFinal/diabetes_classifier_eda.html">EDA- PROYECTO FINAL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c03_proyectoFinal/diabetes_classifier_model.html">Implementación de Modelos</a></li>
+
+</ul>
+</details></li>
 </ul>
 
     </div>
@@ -995,7 +1002,7 @@ Name: count, dtype: int64
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/b9eafdab5a4159dfb1d3f8b81aa314ec7737fa933b384577358cba92ae215a53.png" src="_images/b9eafdab5a4159dfb1d3f8b81aa314ec7737fa933b384577358cba92ae215a53.png" />
+<img alt="_images/0ebf08e7f088eb57f3140b13320b2adebc9a140d2257e9a6068bc7f8ea426b3e.png" src="_images/0ebf08e7f088eb57f3140b13320b2adebc9a140d2257e9a6068bc7f8ea426b3e.png" />
 </div>
 </div>
 <p>En el gráfico se puede observar como se distribuyen tres variables importantes en un conjunto de datos de vehículos: el precio, el kilometraje (odómetro) y la edad del vehículo. En cada uno de los diagramas se puede ver que la mayoría de los datos están agrupados en valores relativamente bajos, lo que indica que la mayoría de los vehículos son económicos, tienen poco uso y no son muy antiguos.</p>
@@ -1049,7 +1056,7 @@ límite_{superior} = Q3 + (1.5 * IQR)
 📊 Filas después de quitar outliers: 121002
 </pre></div>
 </div>
-<img alt="_images/6cc720e8975ddbae253e5f3c90f3589f09d411f46a5ffec759d643b6f74504e9.png" src="_images/6cc720e8975ddbae253e5f3c90f3589f09d411f46a5ffec759d643b6f74504e9.png" />
+<img alt="_images/48742a90fc7897c7f9b287705de6b63c664f2860855b87a7e026dba7d0eb0493.png" src="_images/48742a90fc7897c7f9b287705de6b63c664f2860855b87a7e026dba7d0eb0493.png" />
 </div>
 </div>
 <p>El de diagramas de cajas y bigotes (boxplots) para las variables precio, edad del vehículo y odómetro, esta vez sin valores atípicos, gracias al tratamiento mediante el método del rango intercuartílico (IQR). Al eliminar los outliers, se obtiene una representación mejor y ajustada de la distribución central de los datos.</p>
@@ -1104,7 +1111,7 @@ límite_{superior} = Q3 + (1.5 * IQR)
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/2222024b9aaea66454b3f0ec5aa2195c3953a804b71d3642cb84e7029ef20196.png" src="_images/2222024b9aaea66454b3f0ec5aa2195c3953a804b71d3642cb84e7029ef20196.png" />
+<img alt="_images/b5dd638b79edd423a08983e4b4a83102ad9cc8acee31dadbe5433795b1b545f2.png" src="_images/b5dd638b79edd423a08983e4b4a83102ad9cc8acee31dadbe5433795b1b545f2.png" />
 </div>
 </div>
 <p>El gráfico de la figura 3 muestra la distribución de las publicaciones de acuerdo al año del vehículo del dataset filtrado, sin atípicos. El gráfico revela un patrón temporal característico del mercado de vehículos usados, con un crecimiento sostenido desde el año 2000 hasta alcanzar su pico máximo en 2013 con aproximadamente 9,500 vehículos. Esta tendencia ascendente refleja el boom del sector automotriz durante la primera década del 2000, donde años como 2010-2015 concentran la mayor disponibilidad de vehículos en el mercado secundario. Los años previos a 2000 muestran frecuencias muy bajas, lo que es esperable dado que estos vehículos vintage representan una fracción mínima del mercado actual de usados.</p>
@@ -1122,7 +1129,7 @@ límite_{superior} = Q3 + (1.5 * IQR)
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/ecf6a3e49f21d0f70b112b1861191280371bc16003dcc65e17d15b1f55491c73.png" src="_images/ecf6a3e49f21d0f70b112b1861191280371bc16003dcc65e17d15b1f55491c73.png" />
+<img alt="_images/e801b2cf411273455657fb22fef5a5ab8e9c3464582a324683318014f085f871.png" src="_images/e801b2cf411273455657fb22fef5a5ab8e9c3464582a324683318014f085f871.png" />
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(&lt;Axes: xlabel=&#39;price&#39;, ylabel=&#39;Density&#39;&gt;, None)
 </pre></div>
 </div>
@@ -1171,7 +1178,7 @@ límite_{superior} = Q3 + (1.5 * IQR)
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/d47a73f605aa829eb38a9f5e7889184bfdf0140e4f08865c048f52a02a934400.png" src="_images/d47a73f605aa829eb38a9f5e7889184bfdf0140e4f08865c048f52a02a934400.png" />
+<img alt="_images/319df296c608c52b337c6dfc112c9e7ec6dde9e1d46e5c48b42f0246e30a836e.png" src="_images/319df296c608c52b337c6dfc112c9e7ec6dde9e1d46e5c48b42f0246e30a836e.png" />
 </div>
 </div>
 <p>El análisis bivariado de la figura 6, exhibe una relación inversa significativa entre la edad del vehículo y su nivel de demanda en el mercado de usados. Los vehículos de alta demanda (categoría 1, en azul) presentan consistentemente distribuciones de edad más bajas, con medianas que oscilan entre 8-12 años, mientras que los vehículos de baja demanda (categoría 0, en naranja) muestran medianas superiores a 15-20 años. Esta tendencia se mantiene transversalmente en todos los tipos de vehículos, siendo particularmente evidente en categorías como offroad, sedan y truck, donde la diferencia entre medianas supera los 5-8 años. La presencia abundante de outliers en ambas categorías sugiere heterogeneidad en los patrones de depreciación y preferencias del consumidor, confirmando que la edad constituye un factor determinante en la percepción de valor y deseabilidad en el mercado secundario automotriz, independientemente del tipo de vehículo.</p>
@@ -1871,6 +1878,15 @@ weighted avg       0.89      0.89      0.89     24201
         <p class="prev-next-subtitle">previous</p>
         <p class="prev-next-title">1. Mini Proyecto #1:</p>
       </div>
+    </a>
+    <a class="right-next"
+       href="c03_proyectoFinal/diabetes_classifier_abstract.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Clasificación de Riesgo en Pacientes con Diabetes: Comparativa de Modelos Clásicos de Machine Learning Frente a Propuesta de Modelo Híbrido</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
                 </footer>

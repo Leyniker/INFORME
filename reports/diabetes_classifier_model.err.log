@@ -1,0 +1,88 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\jupyter_cache\executors\utils.py", line 58, in single_nb_execution
+    executenb(
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\nbclient\client.py", line 1305, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\jupyter_core\utils\__init__.py", line 166, in wrapped
+    return loop.run_until_complete(inner)
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\asyncio\base_events.py", line 647, in run_until_complete
+    return future.result()
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\nbclient\client.py", line 705, in async_execute
+    await self.async_execute_cell(
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\nbclient\client.py", line 1058, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\nbclient\client.py", line 914, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import graphviz
+
+
+# Utilidades pre-procesamiento, pipelines y automatización de entrenamiento
+from sklearn.model_selection import (
+    train_test_split, 
+    cross_val_score, 
+    KFold, 
+    StratifiedKFold, 
+    GridSearchCV
+    )
+
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+# from sklearn.impute import SimpleImputer
+#from src import  
+
+# Métricas de performance
+from sklearn.metrics import (
+    classification_report,
+    accuracy_score, 
+    precision_score, 
+    recall_score, 
+    f1_score, 
+    roc_auc_score, 
+    roc_curve, auc,
+    confusion_matrix
+)
+
+# Modelos
+from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from xgboost import XGBClassifier
+from sklearn.svm import SVR, SVC
+from sklearn.neural_network import MLPClassifier
+
+from src.trainClassifiers import (
+    train_LogisticRegression    # Custom, para evaluación con tresholds diferentes de 0.5 (valor por defecto)
+)
+
+# Utilidades
+import missingno as msno
+from functools import wraps
+import time
+from datetime import datetime
+from typing import Dict, List, Tuple, Optional, Any, Union
+import warnings
+warnings.filterwarnings('ignore')
+------------------
+
+
+[1;31m---------------------------------------------------------------------------[0m
+[1;31mModuleNotFoundError[0m                       Traceback (most recent call last)
+Cell [1;32mIn[1], line 44[0m
+[0;32m     41[0m [38;5;28;01mfrom[39;00m[38;5;250m [39m[38;5;21;01msklearn[39;00m[38;5;21;01m.[39;00m[38;5;21;01msvm[39;00m[38;5;250m [39m[38;5;28;01mimport[39;00m SVR, SVC
+[0;32m     42[0m [38;5;28;01mfrom[39;00m[38;5;250m [39m[38;5;21;01msklearn[39;00m[38;5;21;01m.[39;00m[38;5;21;01mneural_network[39;00m[38;5;250m [39m[38;5;28;01mimport[39;00m MLPClassifier
+[1;32m---> 44[0m [38;5;28;01mfrom[39;00m[38;5;250m [39m[38;5;21;01msrc[39;00m[38;5;21;01m.[39;00m[38;5;21;01mtrainClassifiers[39;00m[38;5;250m [39m[38;5;28;01mimport[39;00m (
+[0;32m     45[0m     train_LogisticRegression    [38;5;66;03m# Custom, para evaluación con tresholds diferentes de 0.5 (valor por defecto)[39;00m
+[0;32m     46[0m )
+[0;32m     48[0m [38;5;66;03m# Utilidades[39;00m
+[0;32m     49[0m [38;5;28;01mimport[39;00m[38;5;250m [39m[38;5;21;01mmissingno[39;00m[38;5;250m [39m[38;5;28;01mas[39;00m[38;5;250m [39m[38;5;21;01mmsno[39;00m
+
+[1;31mModuleNotFoundError[0m: No module named 'src'
+

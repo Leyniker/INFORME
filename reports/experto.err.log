@@ -1,0 +1,407 @@
+Traceback (most recent call last):
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\jupyter_cache\executors\utils.py", line 58, in single_nb_execution
+    executenb(
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\nbclient\client.py", line 1305, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\jupyter_core\utils\__init__.py", line 166, in wrapped
+    return loop.run_until_complete(inner)
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\asyncio\base_events.py", line 647, in run_until_complete
+    return future.result()
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\nbclient\client.py", line 705, in async_execute
+    await self.async_execute_cell(
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\nbclient\client.py", line 1058, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\nbclient\client.py", line 914, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+import numpy as np
+
+# ---------------------------------------------------------
+# 1) Capa MoE (Switch Transformer, Top-1 gating)
+# ---------------------------------------------------------
+class MoE(layers.Layer):
+    """
+    Mixture-of-Experts (top-1). Reemplaza la FFN del Transformer.
+    - num_experts: número de expertos MLP
+    - d_model: dimensión del embedding
+    - d_ff: tamaño interno de los MLP (hidden)
+    - capacity_factor: controla el máximo de tokens por experto (capacidad = ceil(capacity_factor * tokens/num_experts))
+    - drop_rate: dropout en expertos
+    Devuelve (salida, aux_loss_balanceo)
+    """
+    def __init__(self, num_experts, d_model, d_ff, capacity_factor=1.25, drop_rate=0.1, **kwargs):
+        super().__init__(**kwargs)
+        self.num_experts = num_experts
+        self.d_model = d_model
+        self.d_ff = d_ff
+        self.capacity_factor = capacity_factor
+        self.drop_rate = drop_rate
+
+        # Gating (lineal sobre d_model -> num_experts)
+        self.gate = layers.Dense(num_experts, use_bias=False)
+
+        # Expertos: cada uno es un MLP (Dense -> GELU -> Dropout -> Dense)
+        self.expert_w1 = [layers.Dense(d_ff, activation=tf.nn.gelu) for _ in range(num_experts)]
+        self.expert_drop = [layers.Dropout(drop_rate) for _ in range(num_experts)]
+        self.expert_w2 = [layers.Dense(d_model) for _ in range(num_experts)]
+
+    def call(self, x, training=False):
+        """
+        x: [B, T, D]
+        """
+        B, T, D = tf.shape(x)[0], tf.shape(x)[1], tf.shape(x)[2]
+
+        # Gating logits y top-1 selección
+        logits = self.gate(x)                              # [B, T, E]
+        gates = tf.nn.softmax(logits, axis=-1)             # [B, T, E]
+        expert_index = tf.argmax(gates, axis=-1)           # [B, T] entero en [0, E)
+        expert_index_onehot = tf.one_hot(expert_index, depth=self.num_experts)  # [B, T, E]
+
+        # Cálculo de capacidad por experto (SwitchTransformer trick)
+        tokens_per_expert = tf.reduce_sum(expert_index_onehot, axis=[0,1])  # [E]
+        capacity = tf.cast(tf.math.ceil(self.capacity_factor * tf.cast(B*T, tf.float32) / self.num_experts), tf.int32)
+
+        # Posiciones de enrutamiento: para cada token, posición dentro de su experto
+        # Build cumulative position via cumsum on per-expert stream.
+        # shape helper
+        flat_expert = tf.reshape(expert_index, [-1])  # [B*T]
+        one_hot_flat = tf.reshape(expert_index_onehot, [-1, self.num_experts])  # [B*T, E]
+
+        # Para cada experto, rango incremental de los tokens asignados
+        # pos_in_expert[i] es el índice dentro del buffer del experto del token i
+        cumsum = tf.cumsum(one_hot_flat, axis=0)  # [B*T, E]
+        pos_in_expert = tf.reduce_sum(cumsum * one_hot_flat, axis=-1) - 1  # [B*T]
+
+        # Mask de overflow: tokens que exceden la capacidad del experto se descartan (en práctica: capa rutea a 0)
+        mask = tf.less(pos_in_expert, tf.cast(capacity, tf.int64))  # [B*T]
+        mask = tf.cast(mask, tf.float32)
+
+        # Build combining weights (g_i for token i = max gate value del experto asignado)
+        # recoger prob top-1
+        top1_prob = tf.reduce_max(gates, axis=-1)  # [B, T]
+        flat_top1_prob = tf.reshape(top1_prob, [-1]) * tf.reshape(mask, [-1])  # [B*T]
+
+        # Buffers para cada experto: [E, capacity, D]
+        expert_buffers = tf.zeros([self.num_experts, capacity, D], dtype=x.dtype)
+
+        # Dispersar tokens a sus expertos
+        flat_x = tf.reshape(x, [-1, D])  # [B*T, D]
+
+        # Índices para scatter_nd: (experto, pos_en_experto)
+        expert_ids = tf.cast(flat_expert, tf.int32)
+        pos_ids = tf.cast(pos_in_expert, tf.int32)
+        indices = tf.stack([expert_ids, pos_ids], axis=-1)  # [B*T, 2]
+
+        expert_inputs = tf.tensor_scatter_nd_update(
+            expert_buffers,
+            indices,
+            flat_x * tf.expand_dims(flat_top1_prob, -1)  # ponderamos por prob. (opcional)
+        )  # [E, capacity, D]
+
+        # Procesar con cada experto
+        outputs_per_expert = []
+        for e in range(self.num_experts):
+            h = self.expert_w1[e](expert_inputs[e], training=training)  # [capacity, d_ff]
+            h = self.expert_drop[e](h, training=training)
+            h = self.expert_w2[e](h, training=training)                 # [capacity, d_model]
+            outputs_per_expert.append(h)
+        expert_outputs = tf.stack(outputs_per_expert, axis=0)  # [E, capacity, D]
+
+        # Recolectar de vuelta a [B*T, D] via gather_nd
+        out_flat = tf.gather_nd(expert_outputs, indices)  # [B*T, D]
+
+        # Re-escala por 1/top1_prob para mantener expectativas (switch norm trick)
+        eps = 1e-9
+        out_flat = tf.math.divide_no_nan(out_flat, tf.expand_dims(flat_top1_prob + eps, -1))
+        out = tf.reshape(out_flat, [B, T, D])  # [B, T, D]
+
+        # Pérdida auxiliar de balanceo (Shazeer et al.):
+        # Queremos distribución uniforme de assignments y de masa de gate.
+        mean_gate = tf.reduce_mean(gates, axis=[0,1])             # [E]
+        mean_mask = tf.reduce_mean(tf.cast(expert_index_onehot, tf.float32), axis=[0,1])  # [E]
+        aux_loss = self.num_experts * (tf.reduce_sum(mean_gate * mean_mask))
+
+        return out, aux_loss
+
+
+# ---------------------------------------------------------
+# 2) Bloque Transformer con MoE en lugar de la FFN
+# ---------------------------------------------------------
+class TransformerBlockMoE(layers.Layer):
+    def __init__(self, d_model, num_heads, d_ff, num_experts, dropout=0.1, **kwargs):
+        super().__init__(**kwargs)
+        self.attn = layers.MultiHeadAttention(num_heads=num_heads, key_dim=d_model, dropout=dropout)
+        self.dropout1 = layers.Dropout(dropout)
+        self.norm1 = layers.LayerNormalization(epsilon=1e-6)
+
+        self.moe = MoE(num_experts=num_experts, d_model=d_model, d_ff=d_ff, drop_rate=dropout)
+        self.dropout2 = layers.Dropout(dropout)
+        self.norm2 = layers.LayerNormalization(epsilon=1e-6)
+
+    def call(self, x, mask=None, training=False):
+        # Self-attention
+        attn_out = self.attn(x, x, attention_mask=mask, training=training)
+        x = self.norm1(x + self.dropout1(attn_out, training=training))
+        # MoE FFN
+        moe_out, aux_loss = self.moe(x, training=training)
+        x = self.norm2(x + self.dropout2(moe_out, training=training))
+        # Devolvemos x y la pérdida auxiliar para agregar al total
+        self.add_loss(0.01 * aux_loss)  # ponderación de la aux loss (ajustable)
+        return x
+
+
+# ---------------------------------------------------------
+# 3) Encoder simple: Embedding + N bloques Transformer-MoE + CLS pooling
+# ---------------------------------------------------------
+def build_moe_transformer_classifier(
+    vocab_size,
+    max_len,
+    num_classes,
+    d_model=256,
+    num_heads=4,
+    d_ff=1024,
+    num_experts=4,
+    num_layers=4,
+    dropout=0.1
+):
+    inputs = keras.Input(shape=(max_len,), dtype="int32")
+    mask = tf.cast(tf.not_equal(inputs, 0), tf.float32)  # [B, T]
+    attn_mask = mask[:, tf.newaxis, tf.newaxis, :]       # [B, 1, 1, T] para MHA
+
+    # Embedding + posición
+    tok_emb = layers.Embedding(vocab_size, d_model)(inputs)
+    pos = tf.range(start=0, limit=max_len, delta=1)
+    pos_emb = layers.Embedding(max_len, d_model)(pos)
+    x = tok_emb + pos_emb
+
+    x = layers.Dropout(dropout)(x)
+
+    for _ in range(num_layers):
+        x = TransformerBlockMoE(
+            d_model=d_model, num_heads=num_heads, d_ff=d_ff,
+            num_experts=num_experts, dropout=dropout
+        )(x, mask=attn_mask)
+
+    # CLS pooling: tomamos el primer token como agregación
+    cls = layers.Lambda(lambda t: t[:, 0, :])(x)
+    cls = layers.LayerNormalization(epsilon=1e-6)(cls)
+    cls = layers.Dropout(dropout)(cls)
+    logits = layers.Dense(num_classes)(cls)
+
+    return keras.Model(inputs, logits, name="moe_conformal_transformer")
+
+
+# ---------------------------------------------------------
+# 4) Conformal Prediction para CLASIFICACIÓN
+#    - split-conformal, nonconformidad: 1 - p(y_true)
+#    - retorna qhat y funciones para generar prediction sets
+# ---------------------------------------------------------
+def conformal_fit_classifier(logits_cal, y_cal, alpha=0.1):
+    """
+    logits_cal: [N_cal, C]
+    y_cal:      [N_cal] (int)
+    alpha:      nivel (riesgo), e.g. 0.1 para 90% cobertura
+
+    Devuelve qhat y threshold = 1 - qhat (umbral de prob para incluir una clase en el set).
+    """
+    probs_cal = tf.nn.softmax(logits_cal, axis=-1).numpy()
+    idx = np.arange(len(y_cal))
+    p_true = probs_cal[idx, y_cal]
+    scores = 1.0 - p_true  # no-conformidad
+
+    n = len(scores)
+    q = np.quantile(scores, np.ceil((n + 1) * (1 - alpha)) / n, method="higher")
+    qhat = float(q)
+    threshold = 1.0 - qhat
+    return qhat, threshold
+
+
+def conformal_predict_set(logits_test, threshold):
+    """
+    Dado threshold, devuelve conjuntos de labels por muestra:
+    - Incluye todas las clases con p >= threshold
+    """
+    probs = tf.nn.softmax(logits_test, axis=-1).numpy()
+    sets = [np.where(p >= threshold)[0].tolist() for p in probs]
+    return sets
+
+
+# ---------------------------------------------------------
+# 5) Conformal Prediction para REGRESIÓN (opcional)
+#    - split-conformal con error absoluto
+# ---------------------------------------------------------
+def conformal_fit_regression(y_pred_cal, y_cal, alpha=0.1):
+    """
+    y_pred_cal: [N_cal,] predicciones puntuales
+    y_cal:      [N_cal,] etiquetas reales
+    """
+    resid = np.abs(y_cal - y_pred_cal)
+    n = len(resid)
+    q = np.quantile(resid, np.ceil((n + 1) * (1 - alpha)) / n, method="higher")
+    return float(q)
+
+
+def conformal_predict_interval(y_pred_test, qhat):
+    """
+    Devuelve intervalos [y - qhat, y + qhat]
+    """
+    y_pred_test = np.asarray(y_pred_test)
+    return np.stack([y_pred_test - qhat, y_pred_test + qhat], axis=-1)
+
+
+# ---------------------------------------------------------
+# 6) Ejemplo de uso (sintético)
+# ---------------------------------------------------------
+if __name__ == "__main__":
+    tf.random.set_seed(7)
+    np.random.seed(7)
+
+    # Datos sintéticos de clasificación (tokens ya tokenizados con 0=pad)
+    vocab_size = 5000
+    max_len = 64
+    num_classes = 5
+
+    N_train, N_cal, N_test = 2000, 500, 200
+    X_train = np.random.randint(1, vocab_size, size=(N_train, max_len))
+    X_cal   = np.random.randint(1, vocab_size, size=(N_cal,   max_len))
+    X_test  = np.random.randint(1, vocab_size, size=(N_test,  max_len))
+
+    y_train = np.random.randint(0, num_classes, size=(N_train,))
+    y_cal   = np.random.randint(0, num_classes, size=(N_cal,))
+    y_test  = np.random.randint(0, num_classes, size=(N_test,))
+
+    # Construimos el modelo
+    model = build_moe_transformer_classifier(
+        vocab_size=vocab_size,
+        max_len=max_len,
+        num_classes=num_classes,
+        d_model=128,
+        num_heads=4,
+        d_ff=512,
+        num_experts=4,
+        num_layers=2,
+        dropout=0.1
+    )
+
+    # Compilación: la aux_loss del MoE se añade automáticamente vía self.add_loss
+    model.compile(
+        optimizer=keras.optimizers.Adam(3e-4),
+        loss=keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+        metrics=[keras.metrics.SparseCategoricalAccuracy()]
+    )
+
+    # Entrenamiento rápido
+    model.fit(X_train, y_train, batch_size=32, epochs=3, validation_split=0.1, verbose=1)
+
+    # 1) Calibración conformal (clasificación)
+    logits_cal = model.predict(X_cal, batch_size=64, verbose=0)
+    qhat, threshold = conformal_fit_classifier(logits_cal, y_cal, alpha=0.1)
+    print(f"[Clasificación] qhat={qhat:.4f}, threshold p>= {threshold:.4f}")
+
+    # 2) Inferencia con sets
+    logits_test = model.predict(X_test, batch_size=64, verbose=0)
+    pred_sets = conformal_predict_set(logits_test, threshold)
+    print("Ejemplo de prediction sets (primeras 5 muestras):", pred_sets[:5])
+
+    # --- Variante REGRESIÓN (borrador rápido) ---
+    # Supón que tenemos un modelo de regresión (no mostrado) y obtenemos:
+    y_pred_cal = np.random.randn(N_cal)      # <- reemplazar con predicciones reales
+    y_cal_real = np.random.randn(N_cal)      # <- etiquetas reales
+    qhat_reg = conformal_fit_regression(y_pred_cal, y_cal_real, alpha=0.1)
+
+    y_pred_test = np.random.randn(N_test)    # <- predicciones reales del modelo de regresión
+    intervals = conformal_predict_interval(y_pred_test, qhat_reg)
+    print("Intervalo ejemplo (regresión) para 3 primeros:", intervals[:3])
+------------------
+
+
+[1;31m---------------------------------------------------------------------------[0m
+[1;31mTypeError[0m                                 Traceback (most recent call last)
+Cell [1;32mIn[1], line 261[0m
+[0;32m    258[0m y_test  [38;5;241m=[39m np[38;5;241m.[39mrandom[38;5;241m.[39mrandint([38;5;241m0[39m, num_classes, size[38;5;241m=[39m(N_test,))
+[0;32m    260[0m [38;5;66;03m# Construimos el modelo[39;00m
+[1;32m--> 261[0m model [38;5;241m=[39m [43mbuild_moe_transformer_classifier[49m[43m([49m
+[0;32m    262[0m [43m    [49m[43mvocab_size[49m[38;5;241;43m=[39;49m[43mvocab_size[49m[43m,[49m
+[0;32m    263[0m [43m    [49m[43mmax_len[49m[38;5;241;43m=[39;49m[43mmax_len[49m[43m,[49m
+[0;32m    264[0m [43m    [49m[43mnum_classes[49m[38;5;241;43m=[39;49m[43mnum_classes[49m[43m,[49m
+[0;32m    265[0m [43m    [49m[43md_model[49m[38;5;241;43m=[39;49m[38;5;241;43m128[39;49m[43m,[49m
+[0;32m    266[0m [43m    [49m[43mnum_heads[49m[38;5;241;43m=[39;49m[38;5;241;43m4[39;49m[43m,[49m
+[0;32m    267[0m [43m    [49m[43md_ff[49m[38;5;241;43m=[39;49m[38;5;241;43m512[39;49m[43m,[49m
+[0;32m    268[0m [43m    [49m[43mnum_experts[49m[38;5;241;43m=[39;49m[38;5;241;43m4[39;49m[43m,[49m
+[0;32m    269[0m [43m    [49m[43mnum_layers[49m[38;5;241;43m=[39;49m[38;5;241;43m2[39;49m[43m,[49m
+[0;32m    270[0m [43m    [49m[43mdropout[49m[38;5;241;43m=[39;49m[38;5;241;43m0.1[39;49m
+[0;32m    271[0m [43m[49m[43m)[49m
+[0;32m    273[0m [38;5;66;03m# Compilación: la aux_loss del MoE se añade automáticamente vía self.add_loss[39;00m
+[0;32m    274[0m model[38;5;241m.[39mcompile(
+[0;32m    275[0m     optimizer[38;5;241m=[39mkeras[38;5;241m.[39moptimizers[38;5;241m.[39mAdam([38;5;241m3e-4[39m),
+[0;32m    276[0m     loss[38;5;241m=[39mkeras[38;5;241m.[39mlosses[38;5;241m.[39mSparseCategoricalCrossentropy(from_logits[38;5;241m=[39m[38;5;28;01mTrue[39;00m),
+[0;32m    277[0m     metrics[38;5;241m=[39m[keras[38;5;241m.[39mmetrics[38;5;241m.[39mSparseCategoricalAccuracy()]
+[0;32m    278[0m )
+
+Cell [1;32mIn[1], line 167[0m, in [0;36mbuild_moe_transformer_classifier[1;34m(vocab_size, max_len, num_classes, d_model, num_heads, d_ff, num_experts, num_layers, dropout)[0m
+[0;32m    164[0m x [38;5;241m=[39m layers[38;5;241m.[39mDropout(dropout)(x)
+[0;32m    166[0m [38;5;28;01mfor[39;00m _ [38;5;129;01min[39;00m [38;5;28mrange[39m(num_layers):
+[1;32m--> 167[0m     x [38;5;241m=[39m [43mTransformerBlockMoE[49m[43m([49m
+[0;32m    168[0m [43m        [49m[43md_model[49m[38;5;241;43m=[39;49m[43md_model[49m[43m,[49m[43m [49m[43mnum_heads[49m[38;5;241;43m=[39;49m[43mnum_heads[49m[43m,[49m[43m [49m[43md_ff[49m[38;5;241;43m=[39;49m[43md_ff[49m[43m,[49m
+[0;32m    169[0m [43m        [49m[43mnum_experts[49m[38;5;241;43m=[39;49m[43mnum_experts[49m[43m,[49m[43m [49m[43mdropout[49m[38;5;241;43m=[39;49m[43mdropout[49m
+[0;32m    170[0m [43m    [49m[43m)[49m[43m([49m[43mx[49m[43m,[49m[43m [49m[43mmask[49m[38;5;241;43m=[39;49m[43mattn_mask[49m[43m)[49m
+[0;32m    172[0m [38;5;66;03m# CLS pooling: tomamos el primer token como agregación[39;00m
+[0;32m    173[0m [38;5;28mcls[39m [38;5;241m=[39m layers[38;5;241m.[39mLambda([38;5;28;01mlambda[39;00m t: t[:, [38;5;241m0[39m, :])(x)
+
+File [1;32m~\miniconda3\envs\ml_venv\lib\site-packages\keras\utils\traceback_utils.py:70[0m, in [0;36mfilter_traceback.<locals>.error_handler[1;34m(*args, **kwargs)[0m
+[0;32m     67[0m     filtered_tb [38;5;241m=[39m _process_traceback_frames(e[38;5;241m.[39m__traceback__)
+[0;32m     68[0m     [38;5;66;03m# To get the full stack trace, call:[39;00m
+[0;32m     69[0m     [38;5;66;03m# `tf.debugging.disable_traceback_filtering()`[39;00m
+[1;32m---> 70[0m     [38;5;28;01mraise[39;00m e[38;5;241m.[39mwith_traceback(filtered_tb) [38;5;28;01mfrom[39;00m[38;5;250m [39m[38;5;28;01mNone[39;00m
+[0;32m     71[0m [38;5;28;01mfinally[39;00m:
+[0;32m     72[0m     [38;5;28;01mdel[39;00m filtered_tb
+
+File [1;32m~\AppData\Local\Temp\__autograph_generated_file3va2b0yh.py:12[0m, in [0;36mouter_factory.<locals>.inner_factory.<locals>.tf__call[1;34m(self, x, mask, training)[0m
+[0;32m     10[0m attn_out [38;5;241m=[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld([38;5;28mself[39m)[38;5;241m.[39mattn, (ag__[38;5;241m.[39mld(x), ag__[38;5;241m.[39mld(x)), [38;5;28mdict[39m(attention_mask[38;5;241m=[39mag__[38;5;241m.[39mld(mask), training[38;5;241m=[39mag__[38;5;241m.[39mld(training)), fscope)
+[0;32m     11[0m x [38;5;241m=[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld([38;5;28mself[39m)[38;5;241m.[39mnorm1, (ag__[38;5;241m.[39mld(x) [38;5;241m+[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld([38;5;28mself[39m)[38;5;241m.[39mdropout1, (ag__[38;5;241m.[39mld(attn_out),), [38;5;28mdict[39m(training[38;5;241m=[39mag__[38;5;241m.[39mld(training)), fscope),), [38;5;28;01mNone[39;00m, fscope)
+[1;32m---> 12[0m (moe_out, aux_loss) [38;5;241m=[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld([38;5;28mself[39m)[38;5;241m.[39mmoe, (ag__[38;5;241m.[39mld(x),), [38;5;28mdict[39m(training[38;5;241m=[39mag__[38;5;241m.[39mld(training)), fscope)
+[0;32m     13[0m x [38;5;241m=[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld([38;5;28mself[39m)[38;5;241m.[39mnorm2, (ag__[38;5;241m.[39mld(x) [38;5;241m+[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld([38;5;28mself[39m)[38;5;241m.[39mdropout2, (ag__[38;5;241m.[39mld(moe_out),), [38;5;28mdict[39m(training[38;5;241m=[39mag__[38;5;241m.[39mld(training)), fscope),), [38;5;28;01mNone[39;00m, fscope)
+[0;32m     14[0m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld([38;5;28mself[39m)[38;5;241m.[39madd_loss, ([38;5;241m0.01[39m [38;5;241m*[39m ag__[38;5;241m.[39mld(aux_loss),), [38;5;28;01mNone[39;00m, fscope)
+
+File [1;32m~\AppData\Local\Temp\__autograph_generated_filedlz9qt14.py:24[0m, in [0;36mouter_factory.<locals>.inner_factory.<locals>.tf__call[1;34m(self, x, training)[0m
+[0;32m     22[0m cumsum [38;5;241m=[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld(tf)[38;5;241m.[39mcumsum, (ag__[38;5;241m.[39mld(one_hot_flat),), [38;5;28mdict[39m(axis[38;5;241m=[39m[38;5;241m0[39m), fscope)
+[0;32m     23[0m pos_in_expert [38;5;241m=[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld(tf)[38;5;241m.[39mreduce_sum, (ag__[38;5;241m.[39mld(cumsum) [38;5;241m*[39m ag__[38;5;241m.[39mld(one_hot_flat),), [38;5;28mdict[39m(axis[38;5;241m=[39m[38;5;241m-[39m[38;5;241m1[39m), fscope) [38;5;241m-[39m [38;5;241m1[39m
+[1;32m---> 24[0m mask [38;5;241m=[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld(tf)[38;5;241m.[39mless, (ag__[38;5;241m.[39mld(pos_in_expert), ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld(tf)[38;5;241m.[39mcast, (ag__[38;5;241m.[39mld(capacity), ag__[38;5;241m.[39mld(tf)[38;5;241m.[39mint64), [38;5;28;01mNone[39;00m, fscope)), [38;5;28;01mNone[39;00m, fscope)
+[0;32m     25[0m mask [38;5;241m=[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld(tf)[38;5;241m.[39mcast, (ag__[38;5;241m.[39mld(mask), ag__[38;5;241m.[39mld(tf)[38;5;241m.[39mfloat32), [38;5;28;01mNone[39;00m, fscope)
+[0;32m     26[0m top1_prob [38;5;241m=[39m ag__[38;5;241m.[39mconverted_call(ag__[38;5;241m.[39mld(tf)[38;5;241m.[39mreduce_max, (ag__[38;5;241m.[39mld(gates),), [38;5;28mdict[39m(axis[38;5;241m=[39m[38;5;241m-[39m[38;5;241m1[39m), fscope)
+
+[1;31mTypeError[0m: Exception encountered when calling layer "transformer_block_mo_e" (type TransformerBlockMoE).
+
+in user code:
+
+    File "C:\Users\USER\AppData\Local\Temp\ipykernel_33436\1345775187.py", line 133, in call  *
+        moe_out, aux_loss = self.moe(x, training=training)
+    File "C:\Users\USER\miniconda3\envs\ml_venv\lib\site-packages\keras\utils\traceback_utils.py", line 70, in error_handler  **
+        raise e.with_traceback(filtered_tb) from None
+    File "C:\Users\USER\AppData\Local\Temp\__autograph_generated_filedlz9qt14.py", line 24, in tf__call
+        mask = ag__.converted_call(ag__.ld(tf).less, (ag__.ld(pos_in_expert), ag__.converted_call(ag__.ld(tf).cast, (ag__.ld(capacity), ag__.ld(tf).int64), None, fscope)), None, fscope)
+
+    TypeError: Exception encountered when calling layer 'mo_e' (type MoE).
+    
+    in user code:
+    
+        File "C:\Users\USER\AppData\Local\Temp\ipykernel_33436\1345775187.py", line 63, in call  *
+            mask = tf.less(pos_in_expert, tf.cast(capacity, tf.int64))  # [B*T]
+    
+        TypeError: Input 'y' of 'Less' Op has type int64 that does not match type float32 of argument 'x'.
+    
+    
+    Call arguments received by layer 'mo_e' (type MoE):
+      • x=tf.Tensor(shape=(None, 64, 128), dtype=float32)
+      • training=False
+
+
+Call arguments received by layer "transformer_block_mo_e" (type TransformerBlockMoE):
+  • x=tf.Tensor(shape=(None, 64, 128), dtype=float32)
+  • mask=tf.Tensor(shape=(None, 1, 1, 64), dtype=float32)
+  • training=False
+
