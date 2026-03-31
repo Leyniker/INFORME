@@ -1,0 +1,1236 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Applied Activity: From Lyrics to Vocabulary Construction &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'NLP/cancion';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="Implementación de Modelos" href="../c03_proyectoFinal/diabetes_classifier_model.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/Leyniker EB.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <script>document.write(`<img src="../_static/Leyniker EB.png" class="logo__image only-dark" alt="My sample book - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to your Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../miniproject1.html">1. Mini Proyecto #1:</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../miniproject2.html">2. Mini Proyecto #2:</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../c03_proyectoFinal/diabetes_classifier_abstract.html">Clasificación de Riesgo en Pacientes con Diabetes: Comparativa de Modelos Clásicos de Machine Learning Frente a Propuesta de Modelo Híbrido</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../c03_proyectoFinal/diabetes_classifier_eda.html">EDA- PROYECTO FINAL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../c03_proyectoFinal/diabetes_classifier_model.html">Implementación de Modelos</a></li>
+
+</ul>
+</details></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Applied Activity: From Lyrics to Vocabulary Construction</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2FNLP/cancion.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/NLP/cancion.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Applied Activity: From Lyrics to Vocabulary Construction</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lexical-analysis-of-amazing-grace-john-newton-1772">Lexical Analysis of <em>Amazing Grace</em> (John Newton, 1772)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#library-setup">0. Library Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-1-text-description">Section 1: Text Description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#about-the-song">About the Song</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#text-fragment-used-verses-1-and-2">Text Fragment Used (Verses 1 and 2)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-2-lexicons">Section 2: Lexicons</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-3-phonemes-graphemes-and-morphemes">Section 3: Phonemes, Graphemes, and Morphemes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#illustration-using-words-from-the-text">Illustration Using Words from the Text</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-4-tokenization">Section 4: Tokenization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-5-different-types-of-tokenizers">Section 5: Different Types of Tokenizers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-6-word-normalization">Section 6: Word Normalization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-7-summary">Section 7: Summary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="applied-activity-from-lyrics-to-vocabulary-construction">
+<h1>Applied Activity: From Lyrics to Vocabulary Construction<a class="headerlink" href="#applied-activity-from-lyrics-to-vocabulary-construction" title="Link to this heading">#</a></h1>
+<section id="lexical-analysis-of-amazing-grace-john-newton-1772">
+<h2>Lexical Analysis of <em>Amazing Grace</em> (John Newton, 1772)<a class="headerlink" href="#lexical-analysis-of-amazing-grace-john-newton-1772" title="Link to this heading">#</a></h2>
+<p><strong>Course:</strong> Fundamentos de AI con NN y Transformers<br />
+<strong>Professor:</strong> Dr. rer. nat. Humberto LLinás Solano<br />
+<strong>Universidad del Norte — Barranquilla, Colombia</strong></p>
+</section>
+<hr class="docutils" />
+<section id="library-setup">
+<h2>0. Library Setup<a class="headerlink" href="#library-setup" title="Link to this heading">#</a></h2>
+<p>The following libraries are required to run this notebook. Make sure they are installed before executing the cells below.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Install required libraries (run only if not installed)</span>
+<span class="c1"># !pip install nltk spacy wordcloud matplotlib pandas beautifulsoup4 numpy</span>
+<span class="c1"># !python -m spacy download en_core_web_sm</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">nltk</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.gridspec</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gridspec</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">wordcloud</span><span class="w"> </span><span class="kn">import</span> <span class="n">WordCloud</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">string</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
+
+<span class="c1"># Download NLTK resources</span>
+<span class="n">nltk</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;punkt&#39;</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">nltk</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;punkt_tab&#39;</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">nltk</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;stopwords&#39;</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">nltk</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;wordnet&#39;</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">nltk</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;omw-1.4&#39;</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">nltk</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;averaged_perceptron_tagger_eng&#39;</span><span class="p">,</span> <span class="n">quiet</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;All libraries loaded successfully.&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>All libraries loaded successfully.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="section-1-text-description">
+<h2>Section 1: Text Description<a class="headerlink" href="#section-1-text-description" title="Link to this heading">#</a></h2>
+<section id="about-the-song">
+<h3>About the Song<a class="headerlink" href="#about-the-song" title="Link to this heading">#</a></h3>
+<p><em>Amazing Grace</em> is a Christian hymn written in <strong>1772</strong> by <strong>John Newton</strong> (1725–1807), an English clergyman and former slave-ship captain. After surviving a violent storm at sea, Newton experienced a profound religious conversion that led him to abandon the slave trade and eventually become an abolitionist.</p>
+<p>The hymn reflects themes of <strong>redemption, grace, and spiritual transformation</strong>. The narrator describes himself as a <em>wretch</em> — someone morally lost — who was saved by divine grace. The contrast between being <em>lost</em> and <em>found</em>, <em>blind</em> and <em>seeing</em>, gives the text a rich emotional and linguistic depth.</p>
+<p>This fragment was selected because it is in the <strong>public domain</strong>, contains a <strong>diverse vocabulary</strong> of emotions, actions, and states, and presents interesting linguistic features such as contractions (<em>‘Twas</em>), morphological richness (<em>amazing, relieved, believed</em>), and high-frequency content words ideal for NLP analysis.</p>
+</section>
+<section id="text-fragment-used-verses-1-and-2">
+<h3>Text Fragment Used (Verses 1 and 2)<a class="headerlink" href="#text-fragment-used-verses-1-and-2" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── Text fragment ──────────────────────────────────────────────────────────────</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;Amazing grace, how sweet the sound</span>
+<span class="s2">That saved a wretch like me</span>
+<span class="s2">I once was lost, but now am found</span>
+<span class="s2">Was blind, but now I see</span>
+<span class="s2">&#39;Twas grace that taught my heart to fear</span>
+<span class="s2">And grace my fears relieved</span>
+<span class="s2">How precious did that grace appear</span>
+<span class="s2">The hour I first believed&quot;&quot;&quot;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Amazing grace, how sweet the sound
+That saved a wretch like me
+I once was lost, but now am found
+Was blind, but now I see
+&#39;Twas grace that taught my heart to fear
+And grace my fears relieved
+How precious did that grace appear
+The hour I first believed
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="section-2-lexicons">
+<h2>Section 2: Lexicons<a class="headerlink" href="#section-2-lexicons" title="Link to this heading">#</a></h2>
+<p>A <strong>lexicon</strong> is the set of meaningful words recognized within a specific domain or language context. In NLP, it defines the vocabulary a model can process. Below, a domain-specific lexicon of 15 entries is derived from the text, organized by conceptual category.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── Lexicon table ──────────────────────────────────────────────────────────────</span>
+<span class="n">lexicon_data</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;grace&quot;</span><span class="p">,</span>     <span class="s2">&quot;Spiritual concept&quot;</span><span class="p">,</span> <span class="s2">&quot;Divine favor or blessing; central theme of the hymn&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;amazing&quot;</span><span class="p">,</span>   <span class="s2">&quot;Emotion/Attribute&quot;</span><span class="p">,</span> <span class="s2">&quot;Expresses awe and wonder at the power of grace&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;sweet&quot;</span><span class="p">,</span>     <span class="s2">&quot;Sensory/Emotion&quot;</span><span class="p">,</span>   <span class="s2">&quot;Describes grace metaphorically as pleasant and comforting&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;sound&quot;</span><span class="p">,</span>     <span class="s2">&quot;Sensory&quot;</span><span class="p">,</span>           <span class="s2">&quot;The auditory metaphor for the presence of grace&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;saved&quot;</span><span class="p">,</span>     <span class="s2">&quot;Action/State&quot;</span><span class="p">,</span>      <span class="s2">&quot;Past tense of save; indicates rescue from spiritual peril&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;wretch&quot;</span><span class="p">,</span>    <span class="s2">&quot;Emotion/Identity&quot;</span><span class="p">,</span>  <span class="s2">&quot;A person in a deeply unfortunate or morally degraded state&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;lost&quot;</span><span class="p">,</span>      <span class="s2">&quot;State&quot;</span><span class="p">,</span>             <span class="s2">&quot;Spiritually or morally without direction; opposite of found&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;found&quot;</span><span class="p">,</span>     <span class="s2">&quot;State&quot;</span><span class="p">,</span>             <span class="s2">&quot;Discovered or rescued; spiritual recovery&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;blind&quot;</span><span class="p">,</span>     <span class="s2">&quot;State/Metaphor&quot;</span><span class="p">,</span>    <span class="s2">&quot;Inability to perceive truth; metaphor for spiritual ignorance&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;see&quot;</span><span class="p">,</span>       <span class="s2">&quot;Action/Metaphor&quot;</span><span class="p">,</span>   <span class="s2">&quot;To perceive or understand; spiritual awakening&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;taught&quot;</span><span class="p">,</span>    <span class="s2">&quot;Action&quot;</span><span class="p">,</span>            <span class="s2">&quot;Past tense of teach; grace as an instructor of the heart&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;heart&quot;</span><span class="p">,</span>     <span class="s2">&quot;Body/Emotion&quot;</span><span class="p">,</span>      <span class="s2">&quot;Seat of emotions and moral conscience&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;fear&quot;</span><span class="p">,</span>      <span class="s2">&quot;Emotion&quot;</span><span class="p">,</span>           <span class="s2">&quot;Reverence or awe; here implies spiritual awareness&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;precious&quot;</span><span class="p">,</span>  <span class="s2">&quot;Attribute/Emotion&quot;</span><span class="p">,</span> <span class="s2">&quot;Of great value; expresses the high worth of grace&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;believed&quot;</span><span class="p">,</span>  <span class="s2">&quot;Action/State&quot;</span><span class="p">,</span>      <span class="s2">&quot;Past tense of believe; the moment of faith and acceptance&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;relieved&quot;</span><span class="p">,</span>  <span class="s2">&quot;Emotion/State&quot;</span><span class="p">,</span>     <span class="s2">&quot;Having fears removed; emotional and spiritual comfort&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;hour&quot;</span><span class="p">,</span>      <span class="s2">&quot;Time&quot;</span><span class="p">,</span>              <span class="s2">&quot;A specific moment; here the moment of first belief&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;appear&quot;</span><span class="p">,</span>    <span class="s2">&quot;Action&quot;</span><span class="p">,</span>            <span class="s2">&quot;To become visible; grace manifesting itself&quot;</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="n">lexicon_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">lexicon_data</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Lexical Item&quot;</span><span class="p">,</span> <span class="s2">&quot;Category&quot;</span><span class="p">,</span> <span class="s2">&quot;Description&quot;</span><span class="p">])</span>
+<span class="n">lexicon_df</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">lexicon_df</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lexicon_df</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>   Lexical Item           Category                                                    Description
+1         grace  Spiritual concept            Divine favor or blessing; central theme of the hymn
+2       amazing  Emotion/Attribute                 Expresses awe and wonder at the power of grace
+3         sweet    Sensory/Emotion      Describes grace metaphorically as pleasant and comforting
+4         sound            Sensory                The auditory metaphor for the presence of grace
+5         saved       Action/State      Past tense of save; indicates rescue from spiritual peril
+6        wretch   Emotion/Identity     A person in a deeply unfortunate or morally degraded state
+7          lost              State    Spiritually or morally without direction; opposite of found
+8         found              State                      Discovered or rescued; spiritual recovery
+9         blind     State/Metaphor  Inability to perceive truth; metaphor for spiritual ignorance
+10          see    Action/Metaphor                 To perceive or understand; spiritual awakening
+11       taught             Action       Past tense of teach; grace as an instructor of the heart
+12        heart       Body/Emotion                          Seat of emotions and moral conscience
+13         fear            Emotion             Reverence or awe; here implies spiritual awareness
+14     precious  Attribute/Emotion              Of great value; expresses the high worth of grace
+15     believed       Action/State      Past tense of believe; the moment of faith and acceptance
+16     relieved      Emotion/State          Having fears removed; emotional and spiritual comfort
+17         hour               Time             A specific moment; here the moment of first belief
+18       appear             Action                    To become visible; grace manifesting itself
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="section-3-phonemes-graphemes-and-morphemes">
+<h2>Section 3: Phonemes, Graphemes, and Morphemes<a class="headerlink" href="#section-3-phonemes-graphemes-and-morphemes" title="Link to this heading">#</a></h2>
+<p>Before constructing a vocabulary, it is important to understand three fundamental linguistic units:</p>
+<ul class="simple">
+<li><p><strong>Phonemes</strong> are the smallest units of <em>sound</em> that distinguish meaning in spoken language.</p></li>
+<li><p><strong>Graphemes</strong> are the written symbols (letters or letter combinations) that represent phonemes.</p></li>
+<li><p><strong>Morphemes</strong> are the smallest units that carry <em>meaning</em>. A word may contain one or more morphemes.</p></li>
+</ul>
+<p>These concepts underpin how NLP systems tokenize and normalize text before modeling.</p>
+<section id="illustration-using-words-from-the-text">
+<h3>Illustration Using Words from the Text<a class="headerlink" href="#illustration-using-words-from-the-text" title="Link to this heading">#</a></h3>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── Phonemes, Graphemes, Morphemes table ───────────────────────────────────────</span>
+<span class="n">pgm_data</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">&quot;grace&quot;</span><span class="p">,</span>    <span class="s2">&quot;/ɡreɪs/&quot;</span><span class="p">,</span>      <span class="s2">&quot;5 letters: g, r, a, c, e&quot;</span><span class="p">,</span>           <span class="s2">&quot;1 morpheme: grace (root)&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;amazing&quot;</span><span class="p">,</span>  <span class="s2">&quot;/əˈmeɪzɪŋ/&quot;</span><span class="p">,</span>   <span class="s2">&quot;7 letters: a, m, a, z, i, n, g&quot;</span><span class="p">,</span>    <span class="s2">&quot;2 morphemes: amaze (root) + -ing (suffix)&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;saved&quot;</span><span class="p">,</span>    <span class="s2">&quot;/seɪvd/&quot;</span><span class="p">,</span>       <span class="s2">&quot;5 letters: s, a, v, e, d&quot;</span><span class="p">,</span>           <span class="s2">&quot;2 morphemes: save (root) + -d (past tense)&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;believed&quot;</span><span class="p">,</span> <span class="s2">&quot;/bɪˈliːvd/&quot;</span><span class="p">,</span>   <span class="s2">&quot;8 letters: b, e, l, i, e, v, e, d&quot;</span><span class="p">,</span>  <span class="s2">&quot;2 morphemes: believe (root) + -d (past tense)&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;precious&quot;</span><span class="p">,</span> <span class="s2">&quot;/ˈpreʃəs/&quot;</span><span class="p">,</span>    <span class="s2">&quot;8 letters: p, r, e, c, i, o, u, s&quot;</span><span class="p">,</span>  <span class="s2">&quot;2 morphemes: preci (root) + -ous (adj. suffix)&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;relieved&quot;</span><span class="p">,</span> <span class="s2">&quot;/rɪˈliːvd/&quot;</span><span class="p">,</span>   <span class="s2">&quot;8 letters: r, e, l, i, e, v, e, d&quot;</span><span class="p">,</span>  <span class="s2">&quot;3 morphemes: re- (prefix) + lieve (root) + -d (past)&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;wretch&quot;</span><span class="p">,</span>   <span class="s2">&quot;/rɛtʃ/&quot;</span><span class="p">,</span>        <span class="s2">&quot;6 letters: w, r, e, t, c, h&quot;</span><span class="p">,</span>        <span class="s2">&quot;1 morpheme: wretch (root)&quot;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">&quot;sweet&quot;</span><span class="p">,</span>    <span class="s2">&quot;/swiːt/&quot;</span><span class="p">,</span>       <span class="s2">&quot;5 letters: s, w, e, e, t&quot;</span><span class="p">,</span>           <span class="s2">&quot;1 morpheme: sweet (root)&quot;</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="n">pgm_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">pgm_data</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Word&quot;</span><span class="p">,</span> <span class="s2">&quot;Phonemes (IPA)&quot;</span><span class="p">,</span> <span class="s2">&quot;Graphemes&quot;</span><span class="p">,</span> <span class="s2">&quot;Morphemes&quot;</span><span class="p">])</span>
+<span class="n">pgm_df</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">pgm_df</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pgm_df</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>       Word Phonemes (IPA)                          Graphemes                                             Morphemes
+1     grace        /ɡreɪs/           5 letters: g, r, a, c, e                              1 morpheme: grace (root)
+2   amazing     /əˈmeɪzɪŋ/     7 letters: a, m, a, z, i, n, g             2 morphemes: amaze (root) + -ing (suffix)
+3     saved        /seɪvd/           5 letters: s, a, v, e, d            2 morphemes: save (root) + -d (past tense)
+4  believed     /bɪˈliːvd/  8 letters: b, e, l, i, e, v, e, d         2 morphemes: believe (root) + -d (past tense)
+5  precious      /ˈpreʃəs/  8 letters: p, r, e, c, i, o, u, s        2 morphemes: preci (root) + -ous (adj. suffix)
+6  relieved     /rɪˈliːvd/  8 letters: r, e, l, i, e, v, e, d  3 morphemes: re- (prefix) + lieve (root) + -d (past)
+7    wretch         /rɛtʃ/        6 letters: w, r, e, t, c, h                             1 morpheme: wretch (root)
+8     sweet        /swiːt/           5 letters: s, w, e, e, t                              1 morpheme: sweet (root)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="section-4-tokenization">
+<h2>Section 4: Tokenization<a class="headerlink" href="#section-4-tokenization" title="Link to this heading">#</a></h2>
+<p><strong>Tokenization</strong> is the process of segmenting text into smaller units called <em>tokens</em>. Different strategies produce different token sets, each with specific applications in NLP.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">nltk.tokenize</span><span class="w"> </span><span class="kn">import</span> <span class="n">sent_tokenize</span><span class="p">,</span> <span class="n">word_tokenize</span>
+
+<span class="c1"># ── 4.1 Sentence tokenization ──────────────────────────────────────────────────</span>
+<span class="n">sentences</span> <span class="o">=</span> <span class="n">sent_tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== Sentence Tokenization ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total sentences: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sentences</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sentences</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Sentence </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Sentence Tokenization ===
+Total sentences: 1
+
+  Sentence 1: Amazing grace, how sweet the sound
+That saved a wretch like me
+I once was lost, but now am found
+Was blind, but now I see
+&#39;Twas grace that taught my heart to fear
+And grace my fears relieved
+How precious did that grace appear
+The hour I first believed
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 4.2 Word tokenization ──────────────────────────────────────────────────────</span>
+<span class="n">word_tokens</span> <span class="o">=</span> <span class="n">word_tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== Word Tokenization ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total word tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">word_tokens</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Tokens: </span><span class="si">{</span><span class="n">word_tokens</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Most frequent word tokens</span>
+<span class="n">word_freq</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">([</span><span class="n">w</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">word_tokens</span> <span class="k">if</span> <span class="n">w</span><span class="o">.</span><span class="n">isalpha</span><span class="p">()])</span>
+<span class="n">word_freq_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">word_freq</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Token&quot;</span><span class="p">,</span> <span class="s2">&quot;Frequency&quot;</span><span class="p">])</span>
+<span class="n">word_freq_df</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">word_freq_df</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Top 10 most frequent tokens:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word_freq_df</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Word Tokenization ===
+Total word tokens: 53
+
+Tokens: [&#39;Amazing&#39;, &#39;grace&#39;, &#39;,&#39;, &#39;how&#39;, &#39;sweet&#39;, &#39;the&#39;, &#39;sound&#39;, &#39;That&#39;, &#39;saved&#39;, &#39;a&#39;, &#39;wretch&#39;, &#39;like&#39;, &#39;me&#39;, &#39;I&#39;, &#39;once&#39;, &#39;was&#39;, &#39;lost&#39;, &#39;,&#39;, &#39;but&#39;, &#39;now&#39;, &#39;am&#39;, &#39;found&#39;, &#39;Was&#39;, &#39;blind&#39;, &#39;,&#39;, &#39;but&#39;, &#39;now&#39;, &#39;I&#39;, &#39;see&#39;, &quot;&#39;Twas&quot;, &#39;grace&#39;, &#39;that&#39;, &#39;taught&#39;, &#39;my&#39;, &#39;heart&#39;, &#39;to&#39;, &#39;fear&#39;, &#39;And&#39;, &#39;grace&#39;, &#39;my&#39;, &#39;fears&#39;, &#39;relieved&#39;, &#39;How&#39;, &#39;precious&#39;, &#39;did&#39;, &#39;that&#39;, &#39;grace&#39;, &#39;appear&#39;, &#39;The&#39;, &#39;hour&#39;, &#39;I&#39;, &#39;first&#39;, &#39;believed&#39;]
+
+Top 10 most frequent tokens:
+      Token  Frequency
+1     grace          4
+2      that          3
+3         i          3
+4       how          2
+5       the          2
+6       was          2
+7       but          2
+8       now          2
+9        my          2
+10  amazing          1
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 4.3 Character-level tokenization ──────────────────────────────────────────</span>
+<span class="n">char_tokens</span> <span class="o">=</span> <span class="p">[</span><span class="n">ch</span> <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">text</span> <span class="k">if</span> <span class="n">ch</span> <span class="o">!=</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">]</span>
+<span class="n">char_freq</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">char_tokens</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== Character-level Tokenization ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total characters (tokens): </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">char_tokens</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unique characters: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">char_freq</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="n">char_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">[(</span><span class="nb">repr</span><span class="p">(</span><span class="n">k</span><span class="p">),</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">char_freq</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">10</span><span class="p">)],</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Character&quot;</span><span class="p">,</span> <span class="s2">&quot;Frequency&quot;</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="n">char_df</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">char_df</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Top 10 most frequent characters:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">char_df</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Character-level Tokenization ===
+Total characters (tokens): 244
+Unique characters: 31
+
+Top 10 most frequent characters:
+   Character  Frequency
+1        &#39; &#39;         42
+2        &#39;e&#39;         26
+3        &#39;a&#39;         20
+4        &#39;t&#39;         16
+5        &#39;r&#39;         13
+6        &#39;o&#39;         11
+7        &#39;s&#39;         11
+8        &#39;h&#39;         10
+9        &#39;d&#39;          9
+10       &#39;i&#39;          8
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 4.4 Tokenization comparison summary ───────────────────────────────────────</span>
+<span class="n">summary_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Strategy&quot;</span><span class="p">:</span>        <span class="p">[</span><span class="s2">&quot;Sentence&quot;</span><span class="p">,</span> <span class="s2">&quot;Word&quot;</span><span class="p">,</span> <span class="s2">&quot;Character&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;Total Tokens&quot;</span><span class="p">:</span>    <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">sentences</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">word_tokens</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">char_tokens</span><span class="p">)],</span>
+    <span class="s2">&quot;Unique Tokens&quot;</span><span class="p">:</span>   <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">sentences</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">word_tokens</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="n">char_freq</span><span class="p">)],</span>
+    <span class="s2">&quot;Use Case&quot;</span><span class="p">:</span>        <span class="p">[</span><span class="s2">&quot;Paragraph segmentation&quot;</span><span class="p">,</span> <span class="s2">&quot;Vocabulary construction&quot;</span><span class="p">,</span> <span class="s2">&quot;Subword / byte-level models&quot;</span><span class="p">]</span>
+<span class="p">})</span>
+<span class="n">summary_df</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">summary_df</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Tokenization Comparison Summary ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary_df</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Interpretation: Word tokenization provides the richest vocabulary for NLP tasks.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;&#39;grace&#39; is the most frequent content word, appearing 3 times — central to the hymn&#39;s theme.&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Character tokenization is useful for subword models like BPE used in modern LLMs.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Tokenization Comparison Summary ===
+    Strategy  Total Tokens  Unique Tokens                     Use Case
+1   Sentence             1              1       Paragraph segmentation
+2       Word            53             38      Vocabulary construction
+3  Character           244             31  Subword / byte-level models
+
+Interpretation: Word tokenization provides the richest vocabulary for NLP tasks.
+&#39;grace&#39; is the most frequent content word, appearing 3 times — central to the hymn&#39;s theme.
+Character tokenization is useful for subword models like BPE used in modern LLMs.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="section-5-different-types-of-tokenizers">
+<h2>Section 5: Different Types of Tokenizers<a class="headerlink" href="#section-5-different-types-of-tokenizers" title="Link to this heading">#</a></h2>
+<p>Rule-based tokenizers use <strong>regular expressions</strong> to extract specific patterns from text. Below, two custom regex patterns are designed and applied to the text fragment.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">nltk.tokenize</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegexpTokenizer</span><span class="p">,</span> <span class="n">TreebankWordTokenizer</span><span class="p">,</span> <span class="n">TweetTokenizer</span>
+
+<span class="c1"># ── 5.1 RegexpTokenizer — words only (no punctuation) ─────────────────────────</span>
+<span class="n">tokenizer_words</span> <span class="o">=</span> <span class="n">RegexpTokenizer</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;[a-zA-Z&#39;]+&quot;</span><span class="p">)</span>
+<span class="n">tokens_words</span> <span class="o">=</span> <span class="n">tokenizer_words</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Regex Pattern 1: Words only (letters and apostrophes) ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pattern: [a-zA-Z&#39;]+&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;What it captures: All alphabetic tokens including contractions like &#39;Twas&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tokens_words</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tokens: </span><span class="si">{</span><span class="n">tokens_words</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Regex Pattern 1: Words only (letters and apostrophes) ===
+Pattern: [a-zA-Z&#39;]+
+What it captures: All alphabetic tokens including contractions like &#39;Twas
+Total tokens: 50
+Tokens: [&#39;Amazing&#39;, &#39;grace&#39;, &#39;how&#39;, &#39;sweet&#39;, &#39;the&#39;, &#39;sound&#39;, &#39;That&#39;, &#39;saved&#39;, &#39;a&#39;, &#39;wretch&#39;, &#39;like&#39;, &#39;me&#39;, &#39;I&#39;, &#39;once&#39;, &#39;was&#39;, &#39;lost&#39;, &#39;but&#39;, &#39;now&#39;, &#39;am&#39;, &#39;found&#39;, &#39;Was&#39;, &#39;blind&#39;, &#39;but&#39;, &#39;now&#39;, &#39;I&#39;, &#39;see&#39;, &quot;&#39;Twas&quot;, &#39;grace&#39;, &#39;that&#39;, &#39;taught&#39;, &#39;my&#39;, &#39;heart&#39;, &#39;to&#39;, &#39;fear&#39;, &#39;And&#39;, &#39;grace&#39;, &#39;my&#39;, &#39;fears&#39;, &#39;relieved&#39;, &#39;How&#39;, &#39;precious&#39;, &#39;did&#39;, &#39;that&#39;, &#39;grace&#39;, &#39;appear&#39;, &#39;The&#39;, &#39;hour&#39;, &#39;I&#39;, &#39;first&#39;, &#39;believed&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 5.2 RegexpTokenizer — capitalized words (proper nouns / sentence starts) ──</span>
+<span class="n">tokenizer_caps</span> <span class="o">=</span> <span class="n">RegexpTokenizer</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;[A-Z][a-z]*&quot;</span><span class="p">)</span>
+<span class="n">tokens_caps</span> <span class="o">=</span> <span class="n">tokenizer_caps</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Regex Pattern 2: Capitalized words ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Pattern: [A-Z][a-z]*&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;What it captures: Words starting with uppercase — sentence beginnings and proper forms&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tokens_caps</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tokens: </span><span class="si">{</span><span class="n">tokens_caps</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Regex Pattern 2: Capitalized words ===
+Pattern: [A-Z][a-z]*
+What it captures: Words starting with uppercase — sentence beginnings and proper forms
+Total tokens: 10
+Tokens: [&#39;Amazing&#39;, &#39;That&#39;, &#39;I&#39;, &#39;Was&#39;, &#39;I&#39;, &#39;Twas&#39;, &#39;And&#39;, &#39;How&#39;, &#39;The&#39;, &#39;I&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 5.3 Treebank tokenizer — handles contractions ─────────────────────────────</span>
+<span class="n">treebank</span> <span class="o">=</span> <span class="n">TreebankWordTokenizer</span><span class="p">()</span>
+<span class="n">tokens_tb</span> <span class="o">=</span> <span class="n">treebank</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Treebank Tokenizer ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Handles contractions and punctuation linguistically&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tokens_tb</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tokens: </span><span class="si">{</span><span class="n">tokens_tb</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Note: &#39;Twas is split into: &quot;</span><span class="p">,</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tokens_tb</span> <span class="k">if</span> <span class="s2">&quot;&#39;&quot;</span> <span class="ow">in</span> <span class="n">t</span> <span class="ow">or</span> <span class="s2">&quot;Tw&quot;</span> <span class="ow">in</span> <span class="n">t</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Treebank Tokenizer ===
+Handles contractions and punctuation linguistically
+Total tokens: 53
+Tokens: [&#39;Amazing&#39;, &#39;grace&#39;, &#39;,&#39;, &#39;how&#39;, &#39;sweet&#39;, &#39;the&#39;, &#39;sound&#39;, &#39;That&#39;, &#39;saved&#39;, &#39;a&#39;, &#39;wretch&#39;, &#39;like&#39;, &#39;me&#39;, &#39;I&#39;, &#39;once&#39;, &#39;was&#39;, &#39;lost&#39;, &#39;,&#39;, &#39;but&#39;, &#39;now&#39;, &#39;am&#39;, &#39;found&#39;, &#39;Was&#39;, &#39;blind&#39;, &#39;,&#39;, &#39;but&#39;, &#39;now&#39;, &#39;I&#39;, &#39;see&#39;, &quot;&#39;Twas&quot;, &#39;grace&#39;, &#39;that&#39;, &#39;taught&#39;, &#39;my&#39;, &#39;heart&#39;, &#39;to&#39;, &#39;fear&#39;, &#39;And&#39;, &#39;grace&#39;, &#39;my&#39;, &#39;fears&#39;, &#39;relieved&#39;, &#39;How&#39;, &#39;precious&#39;, &#39;did&#39;, &#39;that&#39;, &#39;grace&#39;, &#39;appear&#39;, &#39;The&#39;, &#39;hour&#39;, &#39;I&#39;, &#39;first&#39;, &#39;believed&#39;]
+
+Note: &#39;Twas is split into:  [&quot;&#39;Twas&quot;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 5.4 Tokenizer comparison table ────────────────────────────────────────────</span>
+<span class="n">tok_comparison</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Tokenizer&quot;</span><span class="p">:</span>     <span class="p">[</span><span class="s2">&quot;RegexpTokenizer (words)&quot;</span><span class="p">,</span> <span class="s2">&quot;RegexpTokenizer (caps)&quot;</span><span class="p">,</span> <span class="s2">&quot;TreebankWordTokenizer&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;Pattern/Type&quot;</span><span class="p">:</span>  <span class="p">[</span><span class="sa">r</span><span class="s2">&quot;[a-zA-Z&#39;]+&quot;</span><span class="p">,</span> <span class="sa">r</span><span class="s2">&quot;[A-Z][a-z]*&quot;</span><span class="p">,</span> <span class="s2">&quot;Linguistic rules&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;Total Tokens&quot;</span><span class="p">:</span>  <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">tokens_words</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens_caps</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">tokens_tb</span><span class="p">)],</span>
+    <span class="s2">&quot;Best For&quot;</span><span class="p">:</span>      <span class="p">[</span><span class="s2">&quot;Clean word lists&quot;</span><span class="p">,</span> <span class="s2">&quot;Named entity detection&quot;</span><span class="p">,</span> <span class="s2">&quot;Contraction handling&quot;</span><span class="p">]</span>
+<span class="p">})</span>
+<span class="n">tok_comparison</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">tok_comparison</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Tokenizer Comparison ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tok_comparison</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Tokenizer Comparison ===
+                 Tokenizer      Pattern/Type  Total Tokens                Best For
+1  RegexpTokenizer (words)        [a-zA-Z&#39;]+            50        Clean word lists
+2   RegexpTokenizer (caps)       [A-Z][a-z]*            10  Named entity detection
+3    TreebankWordTokenizer  Linguistic rules            53    Contraction handling
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="section-6-word-normalization">
+<h2>Section 6: Word Normalization<a class="headerlink" href="#section-6-word-normalization" title="Link to this heading">#</a></h2>
+<p><strong>Word normalization</strong> reduces vocabulary size by mapping different surface forms to a common representation. Common techniques include lowercasing, punctuation removal, stopword removal, stemming, and lemmatization.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">nltk.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">stopwords</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nltk.stem</span><span class="w"> </span><span class="kn">import</span> <span class="n">WordNetLemmatizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nltk.stem.snowball</span><span class="w"> </span><span class="kn">import</span> <span class="n">SnowballStemmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nltk.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">wordnet</span>
+
+<span class="c1"># ── 6.1 Baseline vocabulary (raw) ─────────────────────────────────────────────</span>
+<span class="n">raw_tokens</span> <span class="o">=</span> <span class="n">word_tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== Baseline (raw) ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">raw_tokens</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unique tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">raw_tokens</span><span class="p">))</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tokens: </span><span class="si">{</span><span class="n">raw_tokens</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Baseline (raw) ===
+Total tokens: 53
+Unique tokens: 42
+Tokens: [&#39;Amazing&#39;, &#39;grace&#39;, &#39;,&#39;, &#39;how&#39;, &#39;sweet&#39;, &#39;the&#39;, &#39;sound&#39;, &#39;That&#39;, &#39;saved&#39;, &#39;a&#39;, &#39;wretch&#39;, &#39;like&#39;, &#39;me&#39;, &#39;I&#39;, &#39;once&#39;, &#39;was&#39;, &#39;lost&#39;, &#39;,&#39;, &#39;but&#39;, &#39;now&#39;, &#39;am&#39;, &#39;found&#39;, &#39;Was&#39;, &#39;blind&#39;, &#39;,&#39;, &#39;but&#39;, &#39;now&#39;, &#39;I&#39;, &#39;see&#39;, &quot;&#39;Twas&quot;, &#39;grace&#39;, &#39;that&#39;, &#39;taught&#39;, &#39;my&#39;, &#39;heart&#39;, &#39;to&#39;, &#39;fear&#39;, &#39;And&#39;, &#39;grace&#39;, &#39;my&#39;, &#39;fears&#39;, &#39;relieved&#39;, &#39;How&#39;, &#39;precious&#39;, &#39;did&#39;, &#39;that&#39;, &#39;grace&#39;, &#39;appear&#39;, &#39;The&#39;, &#39;hour&#39;, &#39;I&#39;, &#39;first&#39;, &#39;believed&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 6.2 Lowercasing ───────────────────────────────────────────────────────────</span>
+<span class="n">lower_tokens</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">raw_tokens</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== After Lowercasing ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unique tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">lower_tokens</span><span class="p">))</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tokens: </span><span class="si">{</span><span class="n">lower_tokens</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== After Lowercasing ===
+Unique tokens: 38
+Tokens: [&#39;amazing&#39;, &#39;grace&#39;, &#39;,&#39;, &#39;how&#39;, &#39;sweet&#39;, &#39;the&#39;, &#39;sound&#39;, &#39;that&#39;, &#39;saved&#39;, &#39;a&#39;, &#39;wretch&#39;, &#39;like&#39;, &#39;me&#39;, &#39;i&#39;, &#39;once&#39;, &#39;was&#39;, &#39;lost&#39;, &#39;,&#39;, &#39;but&#39;, &#39;now&#39;, &#39;am&#39;, &#39;found&#39;, &#39;was&#39;, &#39;blind&#39;, &#39;,&#39;, &#39;but&#39;, &#39;now&#39;, &#39;i&#39;, &#39;see&#39;, &quot;&#39;twas&quot;, &#39;grace&#39;, &#39;that&#39;, &#39;taught&#39;, &#39;my&#39;, &#39;heart&#39;, &#39;to&#39;, &#39;fear&#39;, &#39;and&#39;, &#39;grace&#39;, &#39;my&#39;, &#39;fears&#39;, &#39;relieved&#39;, &#39;how&#39;, &#39;precious&#39;, &#39;did&#39;, &#39;that&#39;, &#39;grace&#39;, &#39;appear&#39;, &#39;the&#39;, &#39;hour&#39;, &#39;i&#39;, &#39;first&#39;, &#39;believed&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 6.3 Punctuation removal ───────────────────────────────────────────────────</span>
+<span class="n">no_punct_tokens</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">lower_tokens</span> <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">isalpha</span><span class="p">()]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== After Punctuation Removal ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">no_punct_tokens</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unique tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">no_punct_tokens</span><span class="p">))</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Tokens: </span><span class="si">{</span><span class="n">no_punct_tokens</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== After Punctuation Removal ===
+Total tokens: 49
+Unique tokens: 36
+Tokens: [&#39;amazing&#39;, &#39;grace&#39;, &#39;how&#39;, &#39;sweet&#39;, &#39;the&#39;, &#39;sound&#39;, &#39;that&#39;, &#39;saved&#39;, &#39;a&#39;, &#39;wretch&#39;, &#39;like&#39;, &#39;me&#39;, &#39;i&#39;, &#39;once&#39;, &#39;was&#39;, &#39;lost&#39;, &#39;but&#39;, &#39;now&#39;, &#39;am&#39;, &#39;found&#39;, &#39;was&#39;, &#39;blind&#39;, &#39;but&#39;, &#39;now&#39;, &#39;i&#39;, &#39;see&#39;, &#39;grace&#39;, &#39;that&#39;, &#39;taught&#39;, &#39;my&#39;, &#39;heart&#39;, &#39;to&#39;, &#39;fear&#39;, &#39;and&#39;, &#39;grace&#39;, &#39;my&#39;, &#39;fears&#39;, &#39;relieved&#39;, &#39;how&#39;, &#39;precious&#39;, &#39;did&#39;, &#39;that&#39;, &#39;grace&#39;, &#39;appear&#39;, &#39;the&#39;, &#39;hour&#39;, &#39;i&#39;, &#39;first&#39;, &#39;believed&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 6.4 Stopword removal ──────────────────────────────────────────────────────</span>
+<span class="n">stop_words</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">stopwords</span><span class="o">.</span><span class="n">words</span><span class="p">(</span><span class="s1">&#39;english&#39;</span><span class="p">))</span>
+<span class="n">no_stop_tokens</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">no_punct_tokens</span> <span class="k">if</span> <span class="n">t</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">stop_words</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== After Stopword Removal ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">no_stop_tokens</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unique tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">no_stop_tokens</span><span class="p">))</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Removed stopwords: </span><span class="si">{</span><span class="p">[</span><span class="n">t</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">no_punct_tokens</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">stop_words</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Remaining tokens: </span><span class="si">{</span><span class="n">no_stop_tokens</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== After Stopword Removal ===
+Total tokens: 24
+Unique tokens: 21
+Removed stopwords: [&#39;how&#39;, &#39;the&#39;, &#39;that&#39;, &#39;a&#39;, &#39;me&#39;, &#39;i&#39;, &#39;once&#39;, &#39;was&#39;, &#39;but&#39;, &#39;now&#39;, &#39;am&#39;, &#39;was&#39;, &#39;but&#39;, &#39;now&#39;, &#39;i&#39;, &#39;that&#39;, &#39;my&#39;, &#39;to&#39;, &#39;and&#39;, &#39;my&#39;, &#39;how&#39;, &#39;did&#39;, &#39;that&#39;, &#39;the&#39;, &#39;i&#39;]
+Remaining tokens: [&#39;amazing&#39;, &#39;grace&#39;, &#39;sweet&#39;, &#39;sound&#39;, &#39;saved&#39;, &#39;wretch&#39;, &#39;like&#39;, &#39;lost&#39;, &#39;found&#39;, &#39;blind&#39;, &#39;see&#39;, &#39;grace&#39;, &#39;taught&#39;, &#39;heart&#39;, &#39;fear&#39;, &#39;grace&#39;, &#39;fears&#39;, &#39;relieved&#39;, &#39;precious&#39;, &#39;grace&#39;, &#39;appear&#39;, &#39;hour&#39;, &#39;first&#39;, &#39;believed&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 6.5 Stemming (SnowballStemmer) ────────────────────────────────────────────</span>
+<span class="n">stemmer</span> <span class="o">=</span> <span class="n">SnowballStemmer</span><span class="p">(</span><span class="n">language</span><span class="o">=</span><span class="s2">&quot;english&quot;</span><span class="p">)</span>
+<span class="n">stemmed_tokens</span> <span class="o">=</span> <span class="p">[</span><span class="n">stemmer</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">no_stop_tokens</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== After Stemming ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unique stems: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">stemmed_tokens</span><span class="p">))</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Stems: </span><span class="si">{</span><span class="n">stemmed_tokens</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== After Stemming ===
+Unique stems: 20
+Stems: [&#39;amaz&#39;, &#39;grace&#39;, &#39;sweet&#39;, &#39;sound&#39;, &#39;save&#39;, &#39;wretch&#39;, &#39;like&#39;, &#39;lost&#39;, &#39;found&#39;, &#39;blind&#39;, &#39;see&#39;, &#39;grace&#39;, &#39;taught&#39;, &#39;heart&#39;, &#39;fear&#39;, &#39;grace&#39;, &#39;fear&#39;, &#39;reliev&#39;, &#39;precious&#39;, &#39;grace&#39;, &#39;appear&#39;, &#39;hour&#39;, &#39;first&#39;, &#39;believ&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 6.6 Lemmatization (spaCy) ─────────────────────────────────────────────────</span>
+<span class="n">nlp</span> <span class="o">=</span> <span class="n">spacy</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">&quot;en_core_web_sm&quot;</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">nlp</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">no_stop_tokens</span><span class="p">))</span>
+<span class="n">lemmatized_tokens</span> <span class="o">=</span> <span class="p">[</span><span class="n">token</span><span class="o">.</span><span class="n">lemma_</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">doc</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;=== After Lemmatization (spaCy) ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unique lemmas: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">lemmatized_tokens</span><span class="p">))</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Lemmas: </span><span class="si">{</span><span class="n">lemmatized_tokens</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== After Lemmatization (spaCy) ===
+Unique lemmas: 20
+Lemmas: [&#39;amazing&#39;, &#39;grace&#39;, &#39;sweet&#39;, &#39;sound&#39;, &#39;save&#39;, &#39;wretch&#39;, &#39;like&#39;, &#39;lose&#39;, &#39;find&#39;, &#39;blind&#39;, &#39;see&#39;, &#39;grace&#39;, &#39;teach&#39;, &#39;heart&#39;, &#39;fear&#39;, &#39;grace&#39;, &#39;fear&#39;, &#39;relieve&#39;, &#39;precious&#39;, &#39;grace&#39;, &#39;appear&#39;, &#39;hour&#39;, &#39;first&#39;, &#39;believe&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 6.7 Normalization comparison table ────────────────────────────────────────</span>
+<span class="n">norm_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Stage&quot;</span><span class="p">:</span>           <span class="p">[</span><span class="s2">&quot;Raw&quot;</span><span class="p">,</span> <span class="s2">&quot;Lowercase&quot;</span><span class="p">,</span> <span class="s2">&quot;No punctuation&quot;</span><span class="p">,</span> <span class="s2">&quot;No stopwords&quot;</span><span class="p">,</span> <span class="s2">&quot;Stemmed&quot;</span><span class="p">,</span> <span class="s2">&quot;Lemmatized&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;Total Tokens&quot;</span><span class="p">:</span>    <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">raw_tokens</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">lower_tokens</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">no_punct_tokens</span><span class="p">),</span>
+                        <span class="nb">len</span><span class="p">(</span><span class="n">no_stop_tokens</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">stemmed_tokens</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">lemmatized_tokens</span><span class="p">)],</span>
+    <span class="s2">&quot;Unique Tokens&quot;</span><span class="p">:</span>   <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">raw_tokens</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">lower_tokens</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">no_punct_tokens</span><span class="p">)),</span>
+                        <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">no_stop_tokens</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">stemmed_tokens</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">lemmatized_tokens</span><span class="p">))]</span>
+<span class="p">})</span>
+<span class="n">norm_df</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">norm_df</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Normalization Pipeline Summary ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">norm_df</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Normalization Pipeline Summary ===
+            Stage  Total Tokens  Unique Tokens
+1             Raw            53             42
+2       Lowercase            53             38
+3  No punctuation            49             36
+4    No stopwords            24             21
+5         Stemmed            24             20
+6      Lemmatized            24             20
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── 6.8 Visualization: vocabulary size across pipeline ────────────────────────</span>
+<span class="n">stages</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Raw&quot;</span><span class="p">,</span> <span class="s2">&quot;Lowercase&quot;</span><span class="p">,</span> <span class="s2">&quot;No punct.&quot;</span><span class="p">,</span> <span class="s2">&quot;No stopwords&quot;</span><span class="p">,</span> <span class="s2">&quot;Stemmed&quot;</span><span class="p">,</span> <span class="s2">&quot;Lemmatized&quot;</span><span class="p">]</span>
+<span class="n">unique_counts</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">raw_tokens</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">lower_tokens</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">no_punct_tokens</span><span class="p">)),</span>
+    <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">no_stop_tokens</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">stemmed_tokens</span><span class="p">)),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">lemmatized_tokens</span><span class="p">))</span>
+<span class="p">]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+
+<span class="c1"># Bar chart</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">stages</span><span class="p">,</span> <span class="n">unique_counts</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;steelblue&#39;</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">&#39;white&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Unique Vocabulary Size Across Normalization Stages&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Unique Tokens&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Stage&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">&#39;x&#39;</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">unique_counts</span><span class="p">):</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">),</span> <span class="n">ha</span><span class="o">=</span><span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+
+<span class="c1"># Word cloud of lemmatized tokens</span>
+<span class="n">freq_dict</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">lemmatized_tokens</span><span class="p">)</span>
+<span class="n">wc</span> <span class="o">=</span> <span class="n">WordCloud</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">600</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">background_color</span><span class="o">=</span><span class="s1">&#39;white&#39;</span><span class="p">,</span>
+               <span class="n">colormap</span><span class="o">=</span><span class="s1">&#39;Blues&#39;</span><span class="p">,</span> <span class="n">max_font_size</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span><span class="o">.</span><span class="n">generate_from_frequencies</span><span class="p">(</span><span class="n">freq_dict</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">wc</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s1">&#39;bilinear&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">&#39;off&#39;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Word Cloud — Lemmatized Tokens&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;The vocabulary shrinks at each normalization step, reducing noise for downstream models.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/e0312e8641f48537d4fe7316b3bad1a58b85fc6c5d4cf9173b1a9bd4f5c5df2b.png" src="../_images/e0312e8641f48537d4fe7316b3bad1a58b85fc6c5d4cf9173b1a9bd4f5c5df2b.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The vocabulary shrinks at each normalization step, reducing noise for downstream models.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<hr class="docutils" />
+<section id="section-7-summary">
+<h2>Section 7: Summary<a class="headerlink" href="#section-7-summary" title="Link to this heading">#</a></h2>
+<p>This activity illustrated a complete NLP preprocessing pipeline applied to a short fragment of <em>Amazing Grace</em>, a public-domain hymn by John Newton (1772). The analysis demonstrated that <strong>lexical choices directly shape what a model can learn</strong>: words like <em>grace</em>, <em>lost</em>, and <em>blind</em> carry the emotional core of the text, and their frequency signals thematic importance. <strong>Tokenization strategy matters significantly</strong> — sentence, word, and character-level tokenization each reveal different structural information, and rule-based tokenizers using regular expressions allow targeted extraction of specific patterns. <strong>Normalization progressively reduces vocabulary size</strong>, with each step — lowercasing, punctuation removal, stopword filtering, stemming, and lemmatization — serving a distinct purpose. Notably, stopword removal eliminated common function words (e.g., <em>was</em>, <em>but</em>, <em>now</em>) while preserving content-bearing terms. Lemmatization, being linguistically informed, produced more interpretable base forms than stemming. Together, these steps highlight that <strong>preprocessing is not a fixed recipe but a set of modeling decisions</strong> that must be aligned with the goals of the analysis and the architecture of the downstream NLP model.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># ── Final library versions (reproducibility) ──────────────────────────────────</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">spacy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">nltk</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">wordcloud</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wc_lib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">versions</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Library&quot;</span><span class="p">:</span>  <span class="p">[</span><span class="s2">&quot;Python&quot;</span><span class="p">,</span> <span class="s2">&quot;nltk&quot;</span><span class="p">,</span> <span class="s2">&quot;spacy&quot;</span><span class="p">,</span> <span class="s2">&quot;pandas&quot;</span><span class="p">,</span> <span class="s2">&quot;matplotlib&quot;</span><span class="p">,</span> <span class="s2">&quot;wordcloud&quot;</span><span class="p">,</span> <span class="s2">&quot;numpy&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;Version&quot;</span><span class="p">:</span>  <span class="p">[</span>
+        <span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="n">nltk</span><span class="o">.</span><span class="n">__version__</span><span class="p">,</span>
+        <span class="n">spacy</span><span class="o">.</span><span class="n">__version__</span><span class="p">,</span>
+        <span class="n">pd</span><span class="o">.</span><span class="n">__version__</span><span class="p">,</span>
+        <span class="n">matplotlib</span><span class="o">.</span><span class="n">__version__</span><span class="p">,</span>
+        <span class="n">wc_lib</span><span class="o">.</span><span class="n">__version__</span><span class="p">,</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">__version__</span>
+    <span class="p">]</span>
+<span class="p">})</span>
+<span class="n">versions</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">versions</span><span class="o">.</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== Library Versions (Reproducibility) ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">versions</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== Library Versions (Reproducibility) ===
+      Library Version
+1      Python  3.9.23
+2        nltk   3.8.1
+3       spacy   3.7.4
+4      pandas   2.3.1
+5  matplotlib   3.9.4
+6   wordcloud   1.9.6
+7       numpy  1.24.3
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./NLP"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../c03_proyectoFinal/diabetes_classifier_model.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Implementación de Modelos</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lexical-analysis-of-amazing-grace-john-newton-1772">Lexical Analysis of <em>Amazing Grace</em> (John Newton, 1772)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#library-setup">0. Library Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-1-text-description">Section 1: Text Description</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#about-the-song">About the Song</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#text-fragment-used-verses-1-and-2">Text Fragment Used (Verses 1 and 2)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-2-lexicons">Section 2: Lexicons</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-3-phonemes-graphemes-and-morphemes">Section 3: Phonemes, Graphemes, and Morphemes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#illustration-using-words-from-the-text">Illustration Using Words from the Text</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-4-tokenization">Section 4: Tokenization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-5-different-types-of-tokenizers">Section 5: Different Types of Tokenizers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-6-word-normalization">Section 6: Word Normalization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#section-7-summary">Section 7: Summary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
